@@ -1,0 +1,14 @@
+{
+  "vocabulary": "LOINC",
+  "publisher": "Regenstrief Institute (open)",
+  "source": "https://loinc.org/",
+  "note": "Illustrative subset of lab/biomarker codes used by System 1 dosing and safety calculators.",
+  "concepts": [
+    {"code": "62238-1", "name": "Glomerular filtration rate (eGFR, CKD-EPI creatinine)", "short": "eGFR", "synonyms": ["egfr", "estimated gfr", "glomerular filtration rate", "gfr"], "unit": "mL/min/1.73m2"},
+    {"code": "2160-0", "name": "Creatinine [Mass/volume] in Serum or Plasma", "short": "serum creatinine", "synonyms": ["serum creatinine", "creatinine", "scr"], "unit": "mg/dL"},
+    {"code": "1742-6", "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "short": "ALT", "synonyms": ["alt", "alanine aminotransferase", "sgpt"], "unit": "U/L"},
+    {"code": "1920-8", "name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "short": "AST", "synonyms": ["ast", "aspartate aminotransferase", "sgot"], "unit": "U/L"},
+    {"code": "2823-3", "name": "Potassium [Moles/volume] in Serum or Plasma", "short": "serum potassium", "synonyms": ["serum potassium", "potassium"], "unit": "mmol/L"},
+    {"code": "6301-6", "name": "INR in Platelet poor plasma by Coagulation assay", "short": "INR", "synonyms": ["inr", "international normalized ratio"], "unit": "ratio"}
+  ]
+}

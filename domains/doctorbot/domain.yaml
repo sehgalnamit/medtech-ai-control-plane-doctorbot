@@ -1,0 +1,65 @@
+name: doctorbot
+display_name: DoctorBot - Clinical & Drug Reference
+description: >
+  Grounded clinical decision-support reference. System 1 resolves RxNorm/ATC/ICD-10/LOINC concepts, traverses the
+  knowledge graph (PDR-structured monographs), and runs renal/weight dosing calculators and DDI severity gating.
+  System 2 synthesises ONLY from cited graph paths; the independent critic fails closed.
+version: 0.1.0
+handler: domains.doctorbot.pipeline:DoctorBotDomain
+
+allowed_actions: [clinical_query, drug_lookup, interaction_check, contraindication_check, dosing_adjustment]
+allowed_tools: [resolve_entities, clinical_calculator, graph_lookup, memory_read]
+
+grounding:
+  allow_vector_only_citations: false
+  min_edge_confidence: 0.7
+  require_numeric_grounding: true
+  require_entity_grounding: true
+
+policies:
+  - {id: P-DB-01, when_signal: DDI_MAJOR, disposition: ESCALATE, reason: Major drug-drug interaction requires pharmacist review}
+  - {id: P-DB-02, when_signal: DDI_MODERATE, disposition: AUTO_EXECUTE, reason: Moderate interaction is documented with monitoring guidance}
+  - {id: P-DB-03, when_signal: DDI_MILD, disposition: AUTO_EXECUTE, reason: Mild interaction is documented}
+  - {id: P-DB-04, when_signal: CONTRAINDICATION_HIT, disposition: ESCALATE, reason: Patient condition matches a documented contraindication}
+  - {id: P-DB-05, when_signal: BIOMARKER_THRESHOLD_BREACH, disposition: ESCALATE, reason: Lab value breaches a monograph threshold}
+  - {id: P-DB-06, when_signal: DOSING_CONTRAINDICATED, disposition: ESCALATE, reason: Renal function makes the drug contraindicated}
+  - {id: P-DB-07, when_signal: LOW_CONFIDENCE_EDGE, disposition: ESCALATE, reason: Graph evidence below the confidence threshold}
+  - {id: P-DB-08, when_signal: MISSING_PATIENT_DATA, disposition: ESCALATE, reason: Required patient data absent - cannot dose safely}
+  - {id: P-DB-09, when_signal: MISSING_GRAPH_PATH, disposition: DENY, reason: Relationship absent from graph - refuse to guess}
+  - {id: P-DB-10, when_signal: UNRESOLVED_ENTITY, disposition: DENY, reason: Entity not mapped to the ontology}
+  - {id: P-DB-11, when_signal: NO_ENTITIES, disposition: DENY, reason: Nothing resolvable to ground an answer}
+  - {id: P-DB-12, when_signal: STALE_LABEL, disposition: DENY, reason: Label is expired or superseded}
+  - {id: P-DB-13, when_signal: INSUFFICIENT_INPUT, disposition: DENY, reason: Request lacks the inputs required for this action}
+
+escalation:
+  reviewer_role: pharmacist
+  sla_minutes: 30
+
+finops_limits:
+  max_steps: 25
+  max_retries: 2
+  max_total_tokens: 6000
+  max_cost_usd: 0.10
+  max_wall_seconds: 30
+
+# Illustrative commercial assumptions (infra cost includes amortised graph hosting, content licensing and support).
+pricing:
+  revenue_per_request_usd: 0.40
+  infra_cost_per_request_usd: 0.04
+  baseline_manual_minutes: 6
+  escalate_saving_fraction: 0.5
+  labor_cost_per_hour_usd: 85
+
+prompt:
+  persona: Clinical reference synthesiser for licensed healthcare professionals
+  instructions:
+    - Restate only cited facts; keep severity words (Major, Moderate, Mild) exactly as given.
+    - Do not suggest alternatives, doses or diagnoses that are not in the facts.
+  disclaimer: >
+    Note: Decision support only, not medical advice. Based on illustrative demo reference data; verify against the
+    current labelling and consult a pharmacist or physician before acting.
+
+routing:
+  deterministic_only_actions: [drug_lookup]
+
+params: {}

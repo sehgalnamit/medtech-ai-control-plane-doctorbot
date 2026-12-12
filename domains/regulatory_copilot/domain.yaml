@@ -1,0 +1,56 @@
+name: regulatory_copilot
+display_name: MedTech Regulatory & CRO Dossier Copilot
+description: >
+  Resolves device codes (IMDRF / GMDN-style) and target jurisdictions, traverses the regulatory dependency graph,
+  validates mandatory submission checklists deterministically, and cites the exact clauses. Illustrative checklists
+  - not legal or regulatory advice.
+version: 0.1.0
+handler: domains.regulatory_copilot.pipeline:RegulatoryCopilotDomain
+
+allowed_actions: [validate_submission_checklist, pathway_lookup]
+allowed_tools: [resolve_entities, graph_lookup, checklist_validator, memory_read]
+
+grounding:
+  allow_vector_only_citations: false
+  min_edge_confidence: 0.7
+  require_numeric_grounding: true
+  require_entity_grounding: false
+
+policies:
+  - {id: P-RC-01, when_signal: CHECKLIST_INCOMPLETE, disposition: ESCALATE, reason: Missing mandatory documents need regulatory-affairs review}
+  - {id: P-RC-02, when_signal: MISSING_GRAPH_PATH, disposition: DENY, reason: No in-force rule/checklist in the graph - refuse to guess}
+  - {id: P-RC-03, when_signal: NO_ENTITIES, disposition: DENY, reason: Device not resolvable to the ontology}
+  - {id: P-RC-04, when_signal: INSUFFICIENT_INPUT, disposition: DENY, reason: Required inputs missing}
+
+escalation:
+  reviewer_role: regulatory_affairs
+  sla_minutes: 240
+
+finops_limits:
+  max_steps: 40
+  max_retries: 2
+  max_total_tokens: 12000
+  max_cost_usd: 0.25
+  max_wall_seconds: 45
+
+# Internal chargeback model (illustrative).
+pricing:
+  revenue_per_request_usd: 4.00
+  infra_cost_per_request_usd: 0.05
+  baseline_manual_minutes: 90
+  escalate_saving_fraction: 0.5
+  labor_cost_per_hour_usd: 95
+
+prompt:
+  persona: Regulatory affairs assistant for medical device submissions
+  instructions:
+    - Restate only cited checklist facts and clause references; never invent a clause, class or document.
+    - State clearly when mandatory documents are missing.
+  disclaimer: >
+    Note: Illustrative regulatory checklist for decision support. Not legal or regulatory advice; confirm against the
+    current regulation text, guidance and notified-body / agency requirements.
+
+routing:
+  deterministic_only_actions: []
+
+params: {}

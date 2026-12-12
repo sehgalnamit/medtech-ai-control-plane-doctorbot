@@ -1,0 +1,19 @@
+{
+  "vocabulary": "ICD-10",
+  "publisher": "World Health Organization (ICD-11 codes cross-walked where known)",
+  "source": "https://icd.who.int/",
+  "note": "Illustrative subset. Crosswalk codes (SNOMED CT, ICD-11) must be verified against official maps before production use.",
+  "concepts": [
+    {"code": "E11.9", "name": "Type 2 diabetes mellitus without complications", "synonyms": ["type 2 diabetes", "type ii diabetes", "t2dm", "diabetes mellitus type 2"], "snomed": "44054006", "icd11": "5A11"},
+    {"code": "I10", "name": "Essential (primary) hypertension", "synonyms": ["hypertension", "high blood pressure", "htn"], "snomed": "38341003", "icd11": "BA00"},
+    {"code": "I48.9", "name": "Atrial fibrillation", "synonyms": ["afib", "a-fib", "atrial fibrillation"], "snomed": "49436004", "icd11": "BC81.3"},
+    {"code": "N18.4", "name": "Chronic kidney disease, stage 4 (severe)", "synonyms": ["ckd stage 4", "chronic kidney disease stage 4", "severe renal impairment", "severe kidney disease"], "snomed": "431857002", "icd11": "GB61"},
+    {"code": "N18.5", "name": "Chronic kidney disease, stage 5", "synonyms": ["ckd stage 5", "chronic kidney disease stage 5", "end stage renal disease", "esrd", "kidney failure"], "snomed": "433146000", "icd11": "GB61"},
+    {"code": "N17.9", "name": "Acute kidney failure, unspecified", "synonyms": ["acute kidney injury", "aki", "acute renal failure"], "snomed": "14669001", "icd11": "GB60"},
+    {"code": "K25.9", "name": "Gastric ulcer", "synonyms": ["peptic ulcer", "stomach ulcer", "active peptic ulcer", "gi ulcer"], "snomed": "13200003", "icd11": "DA60"},
+    {"code": "E87.5", "name": "Hyperkalaemia", "synonyms": ["hyperkalemia", "high potassium"], "snomed": "14140009", "icd11": ""},
+    {"code": "Z33", "name": "Pregnant state", "synonyms": ["pregnant", "pregnancy", "expecting a baby"], "snomed": "77386006", "icd11": ""},
+    {"code": "M06.9", "name": "Rheumatoid arthritis, unspecified", "synonyms": ["rheumatoid arthritis"], "snomed": "69896004", "icd11": "FA20"},
+    {"code": "K76.9", "name": "Liver disease, unspecified", "synonyms": ["liver disease", "hepatic impairment", "active liver disease", "liver failure"], "snomed": "235856003", "icd11": ""}
+  ]
+}

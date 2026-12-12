@@ -1,0 +1,14 @@
+{
+  "vocabulary": "IMDRF / GMDN",
+  "publisher": "IMDRF nomenclature (open) + GMDN-style codes",
+  "source": "https://www.imdrf.org/working-groups/terminologies",
+  "note": "GMDN Agency data is licensed. The `gmdn_code` values below are ILLUSTRATIVE placeholders (GMDN-ILL-*), not real GMDN codes. `imdrf_category` is a coarse nomenclature grouping.",
+  "concepts": [
+    {"slug": "pulse_oximeter", "gmdn_code": "GMDN-ILL-0001", "name": "Pulse oximeter", "synonyms": ["pulse oximeter", "pulse oximetry", "spo2 monitor", "finger pulse oximeter"], "imdrf_category": "Monitoring - physiological", "device_kind": "device"},
+    {"slug": "infusion_pump", "gmdn_code": "GMDN-ILL-0002", "name": "Infusion pump", "synonyms": ["infusion pump", "volumetric infusion pump", "iv pump"], "imdrf_category": "Drug delivery - active", "device_kind": "device"},
+    {"slug": "n95_respirator", "gmdn_code": "GMDN-ILL-0003", "name": "Surgical respirator (N95)", "synonyms": ["n95", "n95 respirator", "surgical respirator", "filtering facepiece respirator"], "imdrf_category": "Personal protective equipment", "device_kind": "device"},
+    {"slug": "nitrile_gloves", "gmdn_code": "GMDN-ILL-0004", "name": "Nitrile examination gloves", "synonyms": ["nitrile gloves", "examination gloves", "exam gloves", "nitrile examination gloves"], "imdrf_category": "Personal protective equipment", "device_kind": "device"},
+    {"slug": "glucose_monitor", "gmdn_code": "GMDN-ILL-0005", "name": "Blood glucose monitoring system (IVD)", "synonyms": ["blood glucose monitor", "glucometer", "glucose meter", "glucose monitor", "glucose monitoring system", "blood glucose monitoring system"], "imdrf_category": "In vitro diagnostic", "device_kind": "device"},
+    {"slug": "cds_software", "gmdn_code": "GMDN-ILL-0006", "name": "Clinical decision support software (SaMD)", "synonyms": ["clinical decision support software", "samd", "software as a medical device", "cds software"], "imdrf_category": "Software as a Medical Device", "device_kind": "device"}
+  ]
+}

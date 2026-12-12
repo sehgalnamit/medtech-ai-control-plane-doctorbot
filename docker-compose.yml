@@ -1,0 +1,30 @@
+# One-command local start:  docker compose up --build
+# Optional local open-weight LLM ($0):  docker compose --profile ollama up --build
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      GRAPH_BACKEND: local
+      AUDIT_LOG_PATH: /app/data/audit.jsonl
+      LONG_TERM_MEMORY_PATH: /app/data/long_term_memory.json
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434/v1}
+    volumes:
+      - cp-data:/app/data
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  cp-data:
+  ollama-models:

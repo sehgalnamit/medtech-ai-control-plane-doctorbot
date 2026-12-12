@@ -1,0 +1,11 @@
+{
+  "vocabulary": "SNOMED CT",
+  "publisher": "SNOMED International (open reference subset; use under your national licence)",
+  "source": "https://www.snomed.org/",
+  "note": "Illustrative findings subset. Condition concepts map to ICD-10 nodes; findings have no graph node and are reported as context only.",
+  "concepts": [
+    {"sctid": "131148009", "name": "Bleeding", "synonyms": ["bleeding", "haemorrhage", "hemorrhage"], "kind": "finding"},
+    {"sctid": "240131006", "name": "Rhabdomyolysis", "synonyms": ["rhabdomyolysis"], "kind": "finding"},
+    {"sctid": "91175000", "name": "Seizure", "synonyms": ["seizure", "convulsion"], "kind": "finding"}
+  ]
+}

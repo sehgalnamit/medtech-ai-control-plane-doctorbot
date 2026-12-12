@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medtech-ai-control-plane-doctorbot"
+version = "0.1.0"
+description = "Deterministic AI Control Plane for regulated MedTech: DoctorBot clinical decision support, regulatory/CRO dossier copilot, and B2B healthcare sourcing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+azure = [
+    "azure-cosmos>=4.7",
+    "azure-identity>=1.16",
+    "gremlinpython>=3.7",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "ontology*", "memory*", "knowledge_graph*", "domains*", "connectors*", "api*", "demo*"]
+
+[tool.setuptools.package-data]
+ontology = ["vocabularies/*.json"]
+connectors = ["data/*.json"]
+domains = ["*/domain.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

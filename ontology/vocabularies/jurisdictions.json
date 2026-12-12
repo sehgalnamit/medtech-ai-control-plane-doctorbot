@@ -1,0 +1,10 @@
+{
+  "vocabulary": "Jurisdictions & Incoterms",
+  "note": "Target regulatory jurisdictions and ICC Incoterms 2020 trade terms used by the regulatory and sourcing domain packs.",
+  "jurisdictions": [
+    {"code": "US_FDA", "name": "United States (FDA)", "synonyms": ["fda", "us fda", "united states", "usa", "510k", "510(k)"]},
+    {"code": "EU_MDR", "name": "European Union (MDR 2017/745)", "synonyms": ["eu mdr", "european union", "eu", "europe", "ce mark", "mdr"]},
+    {"code": "SG_HSA", "name": "Singapore (HSA)", "synonyms": ["hsa", "singapore", "sg hsa"]}
+  ],
+  "incoterms": ["EXW", "FCA", "FOB", "CIF", "CPT", "DAP", "DDP"]
+}

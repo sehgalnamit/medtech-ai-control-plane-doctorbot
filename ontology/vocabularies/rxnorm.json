@@ -1,0 +1,35 @@
+{
+  "vocabulary": "RxNorm",
+  "publisher": "US National Library of Medicine (open)",
+  "source": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+  "note": "Illustrative subset of ingredient-level (TTY=IN) concepts. Verify RxCUIs against the current RxNorm release before clinical use.",
+  "classes": [
+    {"slug": "anticoagulant", "name": "Anticoagulant", "atc4": "B01A"},
+    {"slug": "antiplatelet", "name": "Platelet aggregation inhibitor", "atc4": "B01AC"},
+    {"slug": "nsaid", "name": "Nonsteroidal anti-inflammatory drug (NSAID)", "atc4": "M01A"},
+    {"slug": "biguanide", "name": "Biguanide antidiabetic", "atc4": "A10BA"},
+    {"slug": "ace_inhibitor", "name": "ACE inhibitor", "atc4": "C09AA"},
+    {"slug": "k_sparing_diuretic", "name": "Potassium-sparing diuretic (aldosterone antagonist)", "atc4": "C03DA"},
+    {"slug": "penicillin", "name": "Penicillin antibacterial", "atc4": "J01CA"},
+    {"slug": "statin", "name": "HMG-CoA reductase inhibitor (statin)", "atc4": "C10AA"},
+    {"slug": "macrolide", "name": "Macrolide antibacterial", "atc4": "J01FA"},
+    {"slug": "analgesic_antipyretic", "name": "Analgesic / antipyretic (anilide)", "atc4": "N02BE"},
+    {"slug": "antimetabolite", "name": "Antimetabolite (folic acid analogue)", "atc4": "L01BA"},
+    {"slug": "h2_blocker", "name": "H2-receptor antagonist", "atc4": "A02BA"}
+  ],
+  "concepts": [
+    {"rxcui": "11289", "name": "warfarin", "slug": "warfarin", "synonyms": ["warfarin sodium"], "brands": ["Coumadin", "Jantoven"], "atc": "B01AA03", "class": "anticoagulant", "routes": ["oral"], "dose_forms": ["tablet"], "strengths": ["1 mg", "2 mg", "5 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "1191", "name": "aspirin", "slug": "aspirin", "synonyms": ["acetylsalicylic acid", "asa"], "brands": ["Bayer Aspirin", "Ecotrin"], "atc": "B01AC06", "class": "antiplatelet", "routes": ["oral"], "dose_forms": ["tablet", "enteric-coated tablet"], "strengths": ["81 mg", "325 mg"], "boxed_warning": false, "hazardous": false},
+    {"rxcui": "6809", "name": "metformin", "slug": "metformin", "synonyms": ["metformin hydrochloride", "metformin hcl"], "brands": ["Glucophage", "Glumetza"], "atc": "A10BA02", "class": "biguanide", "routes": ["oral"], "dose_forms": ["tablet", "extended-release tablet"], "strengths": ["500 mg", "850 mg", "1000 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "29046", "name": "lisinopril", "slug": "lisinopril", "synonyms": [], "brands": ["Zestril", "Prinivil"], "atc": "C09AA03", "class": "ace_inhibitor", "routes": ["oral"], "dose_forms": ["tablet"], "strengths": ["5 mg", "10 mg", "20 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "9997", "name": "spironolactone", "slug": "spironolactone", "synonyms": [], "brands": ["Aldactone"], "atc": "C03DA01", "class": "k_sparing_diuretic", "routes": ["oral"], "dose_forms": ["tablet"], "strengths": ["25 mg", "50 mg"], "boxed_warning": false, "hazardous": false},
+    {"rxcui": "5640", "name": "ibuprofen", "slug": "ibuprofen", "synonyms": [], "brands": ["Advil", "Motrin"], "atc": "M01AE01", "class": "nsaid", "routes": ["oral"], "dose_forms": ["tablet", "oral suspension"], "strengths": ["200 mg", "400 mg", "800 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "723", "name": "amoxicillin", "slug": "amoxicillin", "synonyms": [], "brands": ["Amoxil", "Moxatag"], "atc": "J01CA04", "class": "penicillin", "routes": ["oral"], "dose_forms": ["capsule", "tablet", "oral suspension"], "strengths": ["250 mg", "500 mg", "875 mg"], "boxed_warning": false, "hazardous": false},
+    {"rxcui": "36567", "name": "simvastatin", "slug": "simvastatin", "synonyms": [], "brands": ["Zocor"], "atc": "C10AA01", "class": "statin", "routes": ["oral"], "dose_forms": ["tablet"], "strengths": ["10 mg", "20 mg", "40 mg"], "boxed_warning": false, "hazardous": false},
+    {"rxcui": "21212", "name": "clarithromycin", "slug": "clarithromycin", "synonyms": [], "brands": ["Biaxin"], "atc": "J01FA09", "class": "macrolide", "routes": ["oral"], "dose_forms": ["tablet", "oral suspension"], "strengths": ["250 mg", "500 mg"], "boxed_warning": false, "hazardous": false},
+    {"rxcui": "161", "name": "acetaminophen", "slug": "acetaminophen", "synonyms": ["paracetamol", "apap"], "brands": ["Tylenol", "Panadol"], "atc": "N02BE01", "class": "analgesic_antipyretic", "routes": ["oral", "rectal", "intravenous"], "dose_forms": ["tablet", "oral suspension", "suppository"], "strengths": ["325 mg", "500 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "1364430", "name": "apixaban", "slug": "apixaban", "synonyms": [], "brands": ["Eliquis"], "atc": "B01AF02", "class": "anticoagulant", "routes": ["oral"], "dose_forms": ["tablet"], "strengths": ["2.5 mg", "5 mg"], "boxed_warning": true, "hazardous": false},
+    {"rxcui": "6851", "name": "methotrexate", "slug": "methotrexate", "synonyms": ["mtx"], "brands": ["Trexall", "Otrexup"], "atc": "L01BA01", "class": "antimetabolite", "routes": ["oral", "subcutaneous"], "dose_forms": ["tablet", "injection"], "strengths": ["2.5 mg"], "boxed_warning": true, "hazardous": true},
+    {"rxcui": "9143", "name": "ranitidine", "slug": "ranitidine", "synonyms": ["ranitidine hydrochloride"], "brands": ["Zantac"], "atc": "A02BA02", "class": "h2_blocker", "routes": ["oral"], "dose_forms": ["tablet", "syrup"], "strengths": ["150 mg", "300 mg"], "boxed_warning": false, "hazardous": false}
+  ]
+}

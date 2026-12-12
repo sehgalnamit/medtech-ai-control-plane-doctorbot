@@ -1,0 +1,78 @@
+name: b2b_healthcare_sourcing
+display_name: B2B Medical Procurement & Compliance Engine
+description: >
+  Matches buyer device specs against verified supplier catalogs via normalised ontologies and graph relationships,
+  validates regulatory certificate expiry dates, calculates MOQ and Incoterms landed costs deterministically, and
+  binds generated quotes with H(A) == H(B). All suppliers, prices and certificates are FICTIONAL demo data.
+version: 0.1.0
+handler: domains.b2b_healthcare_sourcing.pipeline:B2BSourcingDomain
+
+allowed_actions: [generate_quote, supplier_match]
+allowed_tools: [resolve_entities, graph_lookup, catalog_lookup, landed_cost_calculator, memory_read]
+
+grounding:
+  allow_vector_only_citations: false
+  min_edge_confidence: 0.7
+  require_numeric_grounding: true
+  require_entity_grounding: false
+
+policies:
+  - {id: P-SO-01, when_signal: QUOTE_ABOVE_THRESHOLD, disposition: ESCALATE, reason: Quote value exceeds the autonomous approval limit}
+  - {id: P-SO-02, when_signal: CERT_EXPIRING_SOON, disposition: ESCALATE, reason: Certificate nearing expiry needs compliance review}
+  - {id: P-SO-03, when_signal: MOQ_UPLIFT, disposition: ESCALATE, reason: Quantity raised to MOQ changes the buyer commitment}
+  - {id: P-SO-04, when_signal: PRICE_ABOVE_CEILING, disposition: ESCALATE, reason: Landed price exceeds the buyer ceiling}
+  - {id: P-SO-05, when_signal: NO_COMPLIANT_SUPPLIER, disposition: DENY, reason: No supplier holds valid certification - refuse to quote}
+  - {id: P-SO-06, when_signal: CERT_EXPIRED, disposition: AUTO_EXECUTE, reason: Expired-certificate suppliers are excluded from the quote, not quoted}
+  - {id: P-SO-07, when_signal: MISSING_GRAPH_PATH, disposition: DENY, reason: Not in the supplier/device graph}
+  - {id: P-SO-08, when_signal: NO_ENTITIES, disposition: DENY, reason: Product category not resolvable}
+  - {id: P-SO-09, when_signal: INSUFFICIENT_INPUT, disposition: DENY, reason: Quote inputs incomplete}
+
+escalation:
+  reviewer_role: procurement_compliance
+  sla_minutes: 120
+
+finops_limits:
+  max_steps: 40
+  max_retries: 2
+  max_total_tokens: 12000
+  max_cost_usd: 0.25
+  max_wall_seconds: 45
+
+pricing:
+  revenue_per_request_usd: 2.50
+  infra_cost_per_request_usd: 0.03
+  baseline_manual_minutes: 45
+  escalate_saving_fraction: 0.5
+  labor_cost_per_hour_usd: 60
+
+prompt:
+  persona: Procurement compliance assistant for B2B medical supplies
+  instructions:
+    - Restate only cited supplier, certificate and landed-cost facts; copy every price and date verbatim.
+    - Mention excluded suppliers and the reason for exclusion.
+  disclaimer: >
+    Note: Demo quote based on fictional supplier data and illustrative duty/freight assumptions. Binding only after the
+    hash-bound approval is executed.
+
+routing:
+  deterministic_only_actions: []
+
+params:
+  approval_threshold_usd: 50000
+  expiring_soon_days: 90
+  quote_validity_days: 14
+  cost_model:
+    insurance_pct: 0.005
+    origin_handling_per_order_usd: 150
+    destination_handling_per_order_usd: 220
+  duty_pct_default: 0.0
+  duty_pct:            # illustrative duty rates by HS code and destination regime
+    "401519": {EU_MDR: 0.03, US_FDA: 0.03, SG_HSA: 0.0}
+  incoterms:           # who bears each cost element (ICC Incoterms 2020, simplified)
+    EXW: {seller: [], buyer: [origin_handling, main_freight, insurance, duty, destination_handling]}
+    FCA: {seller: [origin_handling], buyer: [main_freight, insurance, duty, destination_handling]}
+    FOB: {seller: [origin_handling], buyer: [main_freight, insurance, duty, destination_handling]}
+    CPT: {seller: [origin_handling, main_freight], buyer: [insurance, duty, destination_handling]}
+    CIF: {seller: [origin_handling, main_freight, insurance], buyer: [duty, destination_handling]}
+    DAP: {seller: [origin_handling, main_freight, insurance, destination_handling], buyer: [duty]}
+    DDP: {seller: [origin_handling, main_freight, insurance, duty, destination_handling], buyer: []}

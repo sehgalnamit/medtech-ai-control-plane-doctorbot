@@ -1,0 +1,33 @@
+{
+  "vocabulary": "ATC",
+  "publisher": "WHO Collaborating Centre for Drug Statistics Methodology",
+  "source": "https://www.who.int/tools/atc-ddd-toolkit",
+  "note": "Illustrative hierarchy subset (levels 1-5). Parent is derived from code prefix length (1,3,4,5,7).",
+  "codes": [
+    ["B", "Blood and blood forming organs"], ["B01", "Antithrombotic agents"], ["B01A", "Antithrombotic agents"],
+    ["B01AA", "Vitamin K antagonists"], ["B01AA03", "warfarin"],
+    ["B01AC", "Platelet aggregation inhibitors excl. heparin"], ["B01AC06", "acetylsalicylic acid"],
+    ["B01AF", "Direct factor Xa inhibitors"], ["B01AF02", "apixaban"],
+    ["N", "Nervous system"], ["N02", "Analgesics"], ["N02B", "Other analgesics and antipyretics"],
+    ["N02BA", "Salicylic acid and derivatives"], ["N02BA01", "acetylsalicylic acid"],
+    ["N02BE", "Anilides"], ["N02BE01", "paracetamol"],
+    ["A", "Alimentary tract and metabolism"], ["A10", "Drugs used in diabetes"],
+    ["A10B", "Blood glucose lowering drugs, excl. insulins"], ["A10BA", "Biguanides"], ["A10BA02", "metformin"],
+    ["A02", "Drugs for acid related disorders"], ["A02B", "Drugs for peptic ulcer and GORD"],
+    ["A02BA", "H2-receptor antagonists"], ["A02BA02", "ranitidine"],
+    ["C", "Cardiovascular system"], ["C09", "Agents acting on the renin-angiotensin system"],
+    ["C09A", "ACE inhibitors, plain"], ["C09AA", "ACE inhibitors, plain"], ["C09AA03", "lisinopril"],
+    ["C03", "Diuretics"], ["C03D", "Aldosterone antagonists and other potassium-sparing agents"],
+    ["C03DA", "Aldosterone antagonists"], ["C03DA01", "spironolactone"],
+    ["C10", "Lipid modifying agents"], ["C10A", "Lipid modifying agents, plain"],
+    ["C10AA", "HMG CoA reductase inhibitors"], ["C10AA01", "simvastatin"],
+    ["M", "Musculo-skeletal system"], ["M01", "Antiinflammatory and antirheumatic products"],
+    ["M01A", "Antiinflammatory and antirheumatic products, non-steroids"],
+    ["M01AE", "Propionic acid derivatives"], ["M01AE01", "ibuprofen"],
+    ["J", "Antiinfectives for systemic use"], ["J01", "Antibacterials for systemic use"],
+    ["J01C", "Beta-lactam antibacterials, penicillins"], ["J01CA", "Penicillins with extended spectrum"], ["J01CA04", "amoxicillin"],
+    ["J01F", "Macrolides, lincosamides and streptogramins"], ["J01FA", "Macrolides"], ["J01FA09", "clarithromycin"],
+    ["L", "Antineoplastic and immunomodulating agents"], ["L01", "Antineoplastic agents"],
+    ["L01B", "Antimetabolites"], ["L01BA", "Folic acid analogues"], ["L01BA01", "methotrexate"]
+  ]
+}
