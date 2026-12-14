@@ -46,7 +46,7 @@ hospital_a sees its private protocol HA-17: True | hospital_b sees it: False
 ## Role-specific talking points
 
 * **CEO** - "We can say yes to AI in regulated workflows because every output has a disposition, a citation trail and a kill switch. Three revenue lines, one platform."
-* **CTO** - Dual-brain (deterministic first, bounded LLM second), model-agnostic gateway (swap Azure OpenAI / OpenAI-compatible / Ollama / free tier by env var), offline-first graph with a Cosmos DB adapter, OCC, OpenTelemetry-style spans and a hash-chained audit log, 116 automated tests including a golden evaluation set.
+* **CTO** - Dual-brain (deterministic first, bounded LLM second), model-agnostic gateway (swap Azure OpenAI / OpenAI-compatible / Ollama / free tier by env var), offline-first graph with a Cosmos DB adapter, OCC, OpenTelemetry-style spans and a hash-chained audit log, 145 automated tests including a golden evaluation set.
 * **CFO** - Per-request, per-use-case, per-tenant economics are measured, not assumed. Breakers cap runaway spend. See [business-case-and-roi.md](business-case-and-roi.md) (illustrative).
 * **CMO / Regulatory** - Major interactions, contraindications, lab-threshold breaches, stale labels and checklist gaps are policy-mapped, not left to model judgement; clauses are cited; humans decide on `ESCALATE` with anti-rubber-stamp controls. See [clinical-safety-and-intended-use.md](clinical-safety-and-intended-use.md).
 

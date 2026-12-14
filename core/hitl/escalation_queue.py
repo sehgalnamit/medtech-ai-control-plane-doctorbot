@@ -46,18 +46,33 @@ class EscalationItem(BaseModel):
 
 
 class EscalationQueue:
-    def __init__(self, *, min_review_seconds: float = 5.0, min_rationale_chars: int = 15, clock: Callable[[], datetime] = utcnow):
+    def __init__(self, *, min_review_seconds: float = 5.0, min_rationale_chars: int = 15, clock: Callable[[], datetime] = utcnow,
+                 store: Any = None):
         self.min_review_seconds = min_review_seconds
         self.min_rationale_chars = min_rationale_chars
         self._clock = clock
         self._items: dict[str, EscalationItem] = {}
         self._lock = threading.Lock()
+        self._store = store  # optional VersionedStateStore for durability across restarts
+        if store is not None:
+            for key in store.keys():
+                if key.startswith("esc:"):
+                    item = EscalationItem.model_validate(store.get(key).value)
+                    self._items[item.item_id] = item
+
+    def _save(self, item: EscalationItem) -> None:
+        if self._store is None:
+            return
+        key, doc = f"esc:{item.item_id}", item.model_dump(mode="json")
+        cur = self._store.get(key)
+        self._store.put(key, doc, cur.version) if cur else self._store.create(key, doc)
 
     def enqueue(self, **kw: Any) -> EscalationItem:
         sla = kw.pop("sla_minutes", 60)
         item = EscalationItem(sla_deadline=self._clock() + timedelta(minutes=sla), created_at=self._clock(), **kw)
         with self._lock:
             self._items[item.item_id] = item
+            self._save(item)
         return item
 
     def get(self, item_id: str) -> EscalationItem:
@@ -75,6 +90,7 @@ class EscalationQueue:
             if item.requested_by == reviewer_id:
                 raise RubberStampError("four-eyes principle: requester cannot review their own escalation")
             item.opened_by, item.opened_at = reviewer_id, self._clock()
+            self._save(item)
             return item
 
     def decide(self, item_id: str, reviewer_id: str, approve: bool, rationale: str, evidence_viewed: bool) -> EscalationItem:
@@ -96,6 +112,7 @@ class EscalationQueue:
             item.status = ReviewStatus.APPROVED if approve else ReviewStatus.REJECTED
             item.decided_at, item.reviewer_id = now, reviewer_id
             item.rationale, item.evidence_viewed, item.dwell_seconds = rationale, evidence_viewed, dwell
+            self._save(item)
             return item
 
     # ---- audits -------------------------------------------------------------

@@ -38,6 +38,7 @@ class PromptCfg(BaseModel):
     persona: str
     instructions: list[str] = Field(default_factory=list)
     disclaimer: str = ""
+    disclaimer_live: str = ""
 
 
 class RoutingCfg(BaseModel):

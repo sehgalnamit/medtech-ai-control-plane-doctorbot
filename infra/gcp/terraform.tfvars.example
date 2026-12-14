@@ -1,0 +1,22 @@
+project_id = "my-gcp-project"
+region     = "us-central1"
+
+# Placeholder until you build and push your own image (see docs/deployment-gcp.md).
+container_image = "us-docker.pkg.dev/cloudrun/container/hello"
+# container_image = "us-central1-docker.pkg.dev/my-gcp-project/medtechcp-images/api:v1"
+
+min_instances = 0
+max_instances = 3
+
+# Keep false unless API_KEYS auth is enabled; then callers need roles/run.invoker or an identity token.
+allow_unauthenticated = false
+
+llm_provider    = "vertex_ai"
+llm_model_name  = "google/gemini-2.0-flash"
+vertex_location = "us-central1"
+
+# Free Gemini API option (set llm_provider = "free_cloud"). Prefer TF_VAR_free_llm_api_key over writing keys here.
+# free_llm_base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+# free_llm_api_key  = ""
+
+# api_keys = ""   # prefer TF_VAR_api_keys; empty = open demo mode

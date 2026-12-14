@@ -63,8 +63,13 @@ class RegulatoryCopilotDomain(BaseDomain):
             return
         rule = hops[0]
         rp = rule.vertex.properties
-        cid = cb.add(edges=[rule.edge], anchor=rule.vertex, snippet=rule.vertex.name, source_url=rule.vertex.source_url, effective_date=rule.vertex.effective_date)
-        fb.add(f"{dv.name} in {JUR_NAMES.get(j, j)}: {rp['risk_class']} via {rp['pathway']} ({rp['clause']}).", [cid])
+        ep = rule.edge.properties
+        cid = cb.add(edges=[rule.edge], anchor=rule.vertex, snippet=rule.vertex.name, source_url=rule.edge.source_url or rule.vertex.source_url,
+                     effective_date=rule.vertex.effective_date)
+        extra = ""
+        if ep.get("regulation_number"):
+            extra = f" FDA product code {ep.get('product_code')}, regulation 21 CFR {ep['regulation_number']}."
+        fb.add(f"{dv.name} in {JUR_NAMES.get(j, j)}: {rp['risk_class']} via {rp['pathway']} ({rp['clause']}).{extra}", [cid])
 
         required = []
         for h in g.neighbors(rule.vertex.id, t, a, labels=[EdgeLabel.REQUIRES_DOCUMENT], direction="out"):

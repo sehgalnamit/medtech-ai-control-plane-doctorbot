@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from typing import Any
+
 from core.govops.policy_gateway import ToolRunner
 from core.models import Intent, System1Result
 from domains.loader import DomainConfig
@@ -24,6 +26,7 @@ class Services:
     as_of: date
     ltm: LongTermMemory
     stm: ShortTermMemory
+    duties: Any = None
 
 
 class BaseDomain:

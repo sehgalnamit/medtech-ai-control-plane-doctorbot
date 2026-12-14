@@ -58,6 +58,10 @@ prompt:
   disclaimer: >
     Note: Decision support only, not medical advice. Based on illustrative demo reference data; verify against the
     current labelling and consult a pharmacist or physician before acting.
+  disclaimer_live: >
+    Note: Decision support only, not medical advice, and not clinically validated. Built from public sources (openFDA/DailyMed
+    labels, RxNorm, DDInter interaction severities under a non-commercial licence). Verify against the current labelling and
+    consult a pharmacist or physician before acting.
 
 routing:
   deterministic_only_actions: [drug_lookup]

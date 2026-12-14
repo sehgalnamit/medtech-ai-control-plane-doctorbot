@@ -10,10 +10,23 @@ services:
         required: false
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
-      GRAPH_BACKEND: local
-      AUDIT_LOG_PATH: /app/data/audit.jsonl
-      LONG_TERM_MEMORY_PATH: /app/data/long_term_memory.json
+      DATA_MODE: ${DATA_MODE:-demo}
+      DATA_DIR: /app/data
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434/v1}
+    volumes:
+      - cp-data:/app/data
+
+  # One-off real-data build (DATA_MODE=live):  docker compose --profile tools run --rm ingest
+  ingest:
+    build: .
+    profiles: ["tools"]
+    command: ["python", "-m", "ingest.run"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_MODE: live
+      DATA_DIR: /app/data
     volumes:
       - cp-data:/app/data
 

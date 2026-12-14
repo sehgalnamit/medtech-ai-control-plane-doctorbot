@@ -4,8 +4,10 @@ Run:  uvicorn api.main:app --reload
 """
 from __future__ import annotations
 
+import threading
 import time
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException
@@ -21,6 +23,10 @@ from core.models import ActionBinding, Intent
 from core.occ import StaleWriteError
 from core.settings import load_settings
 from domains.golden_cases import default_golden_cases
+from domains.golden_cases_live import live_golden_cases
+from ingest.http import HttpClient
+from workflow.catalog import CatalogError, CatalogService
+from workflow.rfq import RFQRequest, RFQService
 
 app = FastAPI(title="MedTech AI Control Plane", version="0.1.0",
               description="Deterministic AI control plane: DoctorBot, regulatory copilot, B2B sourcing.")
@@ -83,7 +89,7 @@ class DecisionRequest(BaseModel):
 
 @app.get("/health")
 def health(cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
-    return {"status": "ok", "domains": cp.registry.names(), "llm_provider": cp.gateway.provider.name,
+    return {"status": "ok", "domains": cp.registry.names(), "llm_provider": cp.gateway.provider.name, "data_mode": cp.settings.data_mode,
             "hitl_min_review_seconds": cp.queue.min_review_seconds, "graph": getattr(cp.graph, "stats", lambda: {})()}
 
 
@@ -150,8 +156,9 @@ def roi() -> dict[str, Any]:
 @app.get("/v1/readiness")
 def readiness(cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
     """5-Gate readiness. Gate 1 is computed live from the golden evaluation on an isolated control plane."""
-    probe = ControlPlane.build(cp.settings)
-    golden = run_golden(probe, default_golden_cases())
+    probe = cp.isolated_probe()
+    cases = live_golden_cases() if cp.settings.live else default_golden_cases()
+    golden = run_golden(probe, cases)
     cp.critic_bypass_count = critic_bypass_probe(cp.settings)
     report = cp.readiness(golden)
     return {**report.model_dump(mode="json"), "golden": {"passed": golden.passed, "total": golden.total, "grounded_ratio": golden.grounded_ratio}}
@@ -186,6 +193,233 @@ def stale(_: Any, exc: StaleWriteError):  # pragma: no cover - thin adapter
     from fastapi.responses import JSONResponse
 
     return JSONResponse(status_code=409, content={"error": "STALE_WRITE", "detail": str(exc)})
+
+
+# ------------------------------------------------------------------------------------------------ live data + workflows
+_services: dict[str, Any] = {}
+_job: dict[str, Any] = {"state": "idle", "log": [], "report": None}
+_job_lock = threading.Lock()
+
+
+def get_rfq(cp: ControlPlane = Depends(get_cp)) -> RFQService:
+    if "rfq" not in _services or _services.get("cp") is not cp:
+        _services.update(cp=cp, rfq=RFQService(cp), catalog=CatalogService(
+            cp.graph, cp.resolver, HttpClient(cp.settings.data_path("cache")), cp.settings.openfda_api_key))
+    return _services["rfq"]
+
+
+def get_catalog(cp: ControlPlane = Depends(get_cp), _: RFQService = Depends(get_rfq)) -> CatalogService:
+    svc: CatalogService = _services["catalog"]
+    svc.resolver = cp.resolver
+    return svc
+
+
+def admin_ok(x_admin_key: str | None = Header(default=None), cp: ControlPlane = Depends(get_cp)) -> None:
+    if cp.settings.admin_key:
+        if x_admin_key != cp.settings.admin_key:
+            raise HTTPException(status_code=403, detail="admin key required (X-Admin-Key)")
+    elif cp.settings.api_keys.strip():
+        raise HTTPException(status_code=403, detail="admin endpoints are disabled: set ADMIN_KEY")
+
+
+def _tenant(requested: str, bound: str | None) -> str:
+    return bound or requested
+
+
+def _rfq_or_404(fn, *a, **kw):
+    try:
+        return fn(*a, **kw)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="unknown RFQ") from None
+    except (ValueError, CatalogError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except BindingError as exc:
+        raise HTTPException(status_code=409, detail={"rejected": type(exc).__name__, "reason": str(exc)}) from exc
+    except Exception as exc:  # RubberStampError etc.
+        if type(exc).__name__ == "RubberStampError":
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        raise
+
+
+class IngestRequest(BaseModel):
+    drugs: list[str] | None = None
+    skip_ddi: bool = False
+    ddinter_dir: str | None = None
+    refresh: bool = False
+
+
+class UploadRequest(BaseModel):
+    tenant_id: str = "tenant_demo"
+    products_csv: str
+    certificates_csv: str | None = None
+    replace: bool = True
+
+
+class VerifyCertRequest(BaseModel):
+    tenant_id: str = "tenant_demo"
+    reviewer_id: str
+    note: str
+
+
+class RFQSubmit(BaseModel):
+    tenant_id: str = "tenant_demo"
+    buyer: str = "buyer"
+    product: str
+    quantity: int
+    incoterm: str
+    destination: str
+    price_ceiling_usd: float | None = None
+    allow_moq_uplift: bool = False
+
+
+class DutyImport(BaseModel):
+    csv: str
+
+
+@app.get("/v1/data/status")
+def data_status(cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
+    with _job_lock:
+        job = {"state": _job["state"], "log_tail": _job["log"][-15:], "report": _job["report"]}
+    return {**cp.data_status(), "llm_provider": cp.gateway.provider.name, "ingest_job": job}
+
+
+@app.post("/v1/admin/ingest", status_code=202)
+def start_ingest(req: IngestRequest, cp: ControlPlane = Depends(get_cp), _: None = Depends(admin_ok)) -> dict[str, Any]:
+    if not cp.settings.live:
+        raise HTTPException(status_code=409, detail="ingestion requires DATA_MODE=live")
+    with _job_lock:
+        if _job["state"] == "running":
+            raise HTTPException(status_code=409, detail="an ingestion job is already running")
+        _job.update(state="running", log=[], report=None)
+
+    def work() -> None:
+        try:
+            from ingest.run import run_ingestion
+
+            rep = run_ingestion(cp.settings, drugs=req.drugs, skip_ddi=req.skip_ddi, refresh=req.refresh, graph=cp.graph,  # type: ignore[arg-type]
+                                ddinter_dir=Path(req.ddinter_dir) if req.ddinter_dir else None, log=lambda m: _job["log"].append(m))
+            cp.reload_reference_data()
+            cp.audit.append("ingestion", {"graph": rep.get("graph"), "non_commercial_sources": rep.get("non_commercial_sources")})
+            with _job_lock:
+                _job.update(state="done", report={k: rep[k] for k in ("graph", "http", "non_commercial_sources")})
+        except Exception as exc:  # noqa: BLE001
+            with _job_lock:
+                _job.update(state="failed", report={"error": f"{type(exc).__name__}: {exc}"})
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"started": True}
+
+
+@app.post("/v1/duties/import")
+def import_duties(req: DutyImport, cp: ControlPlane = Depends(get_cp), _: None = Depends(admin_ok)) -> dict[str, Any]:
+    """Merge duty rows (hs_code,destination,rate_pct,verified,source,note). `verified=true` is YOUR attestation (audit-logged)."""
+    import csv
+    import io
+
+    rows = list(csv.DictReader(io.StringIO(req.csv)))
+    need = {"hs_code", "destination", "rate_pct", "verified", "source"}
+    if not rows or not need <= set(rows[0].keys()):
+        raise HTTPException(status_code=422, detail=f"csv needs columns {sorted(need)}")
+    try:
+        for r in rows:
+            float(r["rate_pct"])
+            if r["destination"] not in ("US_FDA", "EU_MDR", "SG_HSA"):
+                raise ValueError(f"unknown destination {r['destination']}")
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    path = cp.settings.data_path("duties.csv")
+    existing = list(csv.DictReader(path.open(encoding="utf-8"))) if path.exists() else []
+    keep = [e for e in existing if (e["hs_code"], e["destination"]) not in {(r["hs_code"], r["destination"]) for r in rows}]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["hs_code", "destination", "rate_pct", "verified", "source", "note"])
+        w.writeheader()
+        w.writerows([{k: e.get(k, "") for k in w.fieldnames} for e in keep] + [{k: r.get(k, "") for k in w.fieldnames} for r in rows])
+    cp.reload_reference_data()
+    cp.audit.append("duties_imported", {"rows": len(rows), "verified_rows": sum(str(r["verified"]).lower() in ("true", "1", "yes") for r in rows)})
+    return {"imported": len(rows)}
+
+
+@app.post("/v1/catalog/upload")
+def upload_catalog(req: UploadRequest, cat: CatalogService = Depends(get_catalog), tenant: str | None = Depends(auth_tenant),
+                   cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
+    t = _tenant(req.tenant_id, tenant)
+    try:
+        rep = cat.import_csv(t, req.products_csv, req.certificates_csv, replace=req.replace)
+    except CatalogError as exc:
+        raise HTTPException(status_code=422, detail={"errors": exc.errors}) from exc
+    cp.audit.append("catalog_uploaded", {"tenant_id": t, **{k: v for k, v in rep.items() if k != "certs"}})
+    return rep
+
+
+@app.get("/v1/catalog/summary")
+def catalog_summary(tenant_id: str = "tenant_demo", cat: CatalogService = Depends(get_catalog), tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    t = _tenant(tenant_id, tenant)
+    return {**cat.summary(t), "certs": cat.list_certs(t)}
+
+
+@app.post("/v1/catalog/certs/{cert_id:path}/verify")
+def verify_cert(cert_id: str, req: VerifyCertRequest, cat: CatalogService = Depends(get_catalog), tenant: str | None = Depends(auth_tenant),
+                cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
+    t = _tenant(req.tenant_id, tenant)
+    try:
+        out = cat.verify_cert(t, cert_id, req.reviewer_id, req.note)
+    except CatalogError as exc:
+        raise HTTPException(status_code=422, detail={"errors": exc.errors}) from exc
+    cp.audit.append("cert_verified", {"tenant_id": t, "cert_id": cert_id, "reviewer": req.reviewer_id, "note": req.note})
+    return out
+
+
+@app.post("/v1/rfq")
+def submit_rfq(req: RFQSubmit, rfq: RFQService = Depends(get_rfq), tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    data = req.model_dump()
+    data["tenant_id"] = _tenant(req.tenant_id, tenant)
+    return rfq.submit(RFQRequest(**data)).model_dump(mode="json")
+
+
+@app.get("/v1/rfq")
+def list_rfqs(tenant_id: str = "tenant_demo", rfq: RFQService = Depends(get_rfq), tenant: str | None = Depends(auth_tenant)) -> list[dict[str, Any]]:
+    return [r.model_dump(mode="json") for r in rfq.list_for(_tenant(tenant_id, tenant))]
+
+
+@app.get("/v1/rfq/{rfq_id}")
+def get_rfq_record(rfq_id: str, tenant_id: str = "tenant_demo", rfq: RFQService = Depends(get_rfq), tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    return _rfq_or_404(lambda: rfq.get(rfq_id, _tenant(tenant_id, tenant)).model_dump(mode="json"))
+
+
+@app.post("/v1/rfq/{rfq_id}/open")
+def open_rfq_review(rfq_id: str, req: OpenReview, tenant_id: str = "tenant_demo", rfq: RFQService = Depends(get_rfq),
+                    tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    return _rfq_or_404(lambda: rfq.open_review(rfq_id, _tenant(tenant_id, tenant), req.reviewer_id).model_dump(mode="json"))
+
+
+@app.post("/v1/rfq/{rfq_id}/decision")
+def decide_rfq(rfq_id: str, req: DecisionRequest, tenant_id: str = "tenant_demo", rfq: RFQService = Depends(get_rfq),
+               tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    return _rfq_or_404(lambda: rfq.decide(rfq_id, _tenant(tenant_id, tenant), req.reviewer_id, req.approve, req.rationale, req.evidence_viewed).model_dump(mode="json"))
+
+
+@app.post("/v1/rfq/{rfq_id}/issue")
+def issue_rfq(rfq_id: str, tenant_id: str = "tenant_demo", rfq: RFQService = Depends(get_rfq), tenant: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    return _rfq_or_404(lambda: rfq.issue(rfq_id, _tenant(tenant_id, tenant)).model_dump(mode="json"))
+
+
+@app.get("/v1/examples/{name}")
+def example_file(name: str) -> Any:
+    from fastapi.responses import PlainTextResponse
+
+    if name not in ("products.csv", "certificates.csv"):
+        raise HTTPException(status_code=404, detail="unknown example")
+    p = Path(__file__).resolve().parent.parent / "examples" / "catalog" / name
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="example files are not packaged in this deployment")
+    return PlainTextResponse(p.read_text(encoding="utf-8"))
+
+
+@app.get("/", response_class=HTMLResponse)
+@app.get("/app", response_class=HTMLResponse)
+def workspace() -> str:
+    return (Path(__file__).parent / "static" / "index.html").read_text(encoding="utf-8")
 
 
 @app.get("/demo", response_class=HTMLResponse)

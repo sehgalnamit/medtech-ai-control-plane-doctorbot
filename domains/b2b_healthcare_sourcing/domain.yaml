@@ -26,6 +26,9 @@ policies:
   - {id: P-SO-07, when_signal: MISSING_GRAPH_PATH, disposition: DENY, reason: Not in the supplier/device graph}
   - {id: P-SO-08, when_signal: NO_ENTITIES, disposition: DENY, reason: Product category not resolvable}
   - {id: P-SO-09, when_signal: INSUFFICIENT_INPUT, disposition: DENY, reason: Quote inputs incomplete}
+  - {id: P-SO-10, when_signal: CERT_UNVERIFIED, disposition: ESCALATE, reason: Certificate not independently verified - compliance must verify}
+  - {id: P-SO-11, when_signal: DUTY_UNVERIFIED, disposition: ESCALATE, reason: Duty rate not verified by a customs source}
+  - {id: P-SO-12, when_signal: DUTY_UNKNOWN, disposition: ESCALATE, reason: No duty rate on file - landed cost is incomplete}
 
 escalation:
   reviewer_role: procurement_compliance
@@ -53,6 +56,9 @@ prompt:
   disclaimer: >
     Note: Demo quote based on fictional supplier data and illustrative duty/freight assumptions. Binding only after the
     hash-bound approval is executed.
+  disclaimer_live: >
+    Note: Quote built from YOUR uploaded catalogue. Certificates marked unverified, and duty rates not confirmed by a customs
+    source, require compliance review. Binding only after the hash-bound approval is issued.
 
 routing:
   deterministic_only_actions: []

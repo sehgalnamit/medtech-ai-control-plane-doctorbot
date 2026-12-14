@@ -7,7 +7,7 @@
 ```bash
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-pytest                                            # 116 tests, ~3 s
+pytest                                            # 145 tests, ~8 s
 python -m demo.c_suite_showcase                   # terminal walkthrough
 uvicorn api.main:app --reload                     # API + http://127.0.0.1:8000/demo
 ```

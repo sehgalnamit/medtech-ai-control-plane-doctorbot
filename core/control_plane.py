@@ -18,6 +18,9 @@ from datetime import date, datetime
 from typing import Any, Callable
 
 from core.binding import ActionBinder, BindingError, hash_payload
+from connectors.duties import CURATED as CURATED_DUTIES
+from connectors.duties import DutyTable
+from core.occ import VersionedStateStore
 from core.critic.citation_critic import CitationCritic
 from core.finops.circuit_breaker import CircuitBreakerTripped, RequestBreaker
 from core.finops.meter import FinOpsMeter, RequestRecord
@@ -82,6 +85,7 @@ class ControlPlane:
             "change_control_in_place": False, "clinical_validation_signed_off": False, "data_licences_recorded": False,
         }
         self.critic_bypass_count = 0
+        self.duties: DutyTable | None = None
 
     # ------------------------------------------------------------------ build
     @classmethod
@@ -90,23 +94,67 @@ class ControlPlane:
         queue: EscalationQueue | None = None, today: Callable[[], date] = date.today, domains_dir: Any = None,
     ) -> "ControlPlane":
         s = settings or Settings()
-        resolver = SemanticResolver()
+        resolver: SemanticResolver
+        rx_path, dev_path = s.ontology_paths()
+        if s.live and rx_path.exists() and dev_path.exists():
+            resolver = SemanticResolver(rxnorm_path=rx_path, devices_path=dev_path)  # real ingested drugs and devices
+        else:
+            resolver = SemanticResolver()
         if graph is None:
             if s.graph_backend == "cosmos":
                 from knowledge_graph.cosmos_graph_engine import CosmosGraphEngine
 
                 graph = CosmosGraphEngine(endpoint=s.cosmos_endpoint, key=s.cosmos_key, database=s.cosmos_database, container=s.cosmos_container,
                                           gremlin_endpoint=s.cosmos_gremlin_endpoint, gremlin_key=s.cosmos_gremlin_key)
+            elif s.graph_backend == "sqlite" or s.live:
+                from knowledge_graph.sqlite_graph_engine import SQLiteGraphEngine
+
+                graph = SQLiteGraphEngine(s.graph_path())
             else:
                 graph = build_demo_graph(resolver)
-        audit = AuditLog(s.audit_log_path or None)
+        audit_path = s.audit_log_path or (str(s.data_path("audit.jsonl")) if s.live else "")
+        audit = AuditLog(audit_path or None)
         registry = DomainRegistry.load_all(domains_dir) if domains_dir else DomainRegistry.load_all()
-        return cls(
+        state = VersionedStateStore(s.data_path("state.json")) if s.live else None
+        ltm_path = s.long_term_memory_path or (str(s.data_path("long_term_memory.json")) if s.live else "")
+        cp = cls(
             settings=s, graph=graph, resolver=resolver, registry=registry, gateway=gateway or LLMGateway.from_settings(s),
-            ltm=LongTermMemory(s.long_term_memory_path or None), stm=ShortTermMemory(), binder=ActionBinder(s.binding_secret),
+            ltm=LongTermMemory(ltm_path or None), stm=ShortTermMemory(), binder=ActionBinder(s.binding_secret),
             tracer=Tracer(audit), audit=audit, meter=FinOpsMeter(),
-            queue=queue or EscalationQueue(min_review_seconds=s.hitl_min_review_seconds), today=today,
+            queue=queue or EscalationQueue(min_review_seconds=s.hitl_min_review_seconds, store=state), today=today,
         )
+        if s.live:
+            cp.duties = DutyTable.load(CURATED_DUTIES, s.data_path("duties.csv"))
+        return cp
+
+    def isolated_probe(self) -> "ControlPlane":
+        """A control plane sharing this one's (read-only) reference graph, resolver and duties but with in-memory audit/queue/memory."""
+        probe = ControlPlane.build(Settings(hitl_min_review_seconds=0.0), graph=self.graph, today=self._today)
+        probe.resolver, probe.duties = self.resolver, self.duties
+        probe.settings = probe.settings.model_copy(update={"data_mode": self.settings.data_mode})
+        return probe
+
+    # --------------------------------------------------------- live data hooks
+    def reload_reference_data(self) -> None:
+        """Pick up newly ingested vocabularies and duty tables without a restart."""
+        rx_path, dev_path = self.settings.ontology_paths()
+        if self.settings.live and rx_path.exists() and dev_path.exists():
+            self.resolver = SemanticResolver(rxnorm_path=rx_path, devices_path=dev_path)
+        if self.settings.live:
+            self.duties = DutyTable.load(CURATED_DUTIES, self.settings.data_path("duties.csv"))
+
+    def data_status(self) -> dict[str, Any]:
+        import json as _json
+
+        stats = getattr(self.graph, "stats", lambda: {})()
+        prov_path = self.settings.data_path("provenance.json")
+        prov = _json.loads(prov_path.read_text(encoding="utf-8")).get("sources", {}) if prov_path.exists() else {}
+        return {
+            "mode": self.settings.data_mode, "graph_backend": type(self.graph).__name__, "graph": stats,
+            "reference_data_loaded": stats.get("v:Ingredient", 0) > 0 and self.settings.live,
+            "synthetic_data": not self.settings.live, "provenance": prov,
+            "non_commercial_sources": [k for k, v in prov.items() if v.get("commercial_use_ok") is False and v.get("status") == "ok"],
+        }
 
     # ----------------------------------------------------------------- handle
     def handle(self, intent: Intent) -> ControlPlaneResult:
@@ -150,7 +198,7 @@ class ControlPlane:
 
         tools = ToolRunner(cfg.allowed_tools, breaker, self.tracer, trace_id, root_id)
         svc = Services(graph=self.graph, resolver=self.resolver, tools=tools, config=cfg, tenant_id=intent.tenant_id,
-                       as_of=as_of, ltm=self.ltm, stm=self.stm)
+                       as_of=as_of, ltm=self.ltm, stm=self.stm, duties=self.duties)
         with self.tracer.span("system1", trace_id, root_id) as sp:
             s1: System1Result = dom.handler.system1(intent, svc)
             sp.attributes.update(facts=len(s1.facts), signals=[s.code for s in s1.signals], tool_calls=tools.calls)
@@ -225,7 +273,9 @@ class ControlPlane:
 
         if ctx is not None and disposition != Disposition.DENY and run.draft:
             cfg = ctx[0].config
-            answer = run.draft + (("\n\n" + cfg.prompt.disclaimer.strip()) if cfg.prompt.disclaimer else "")
+            answer = run.draft
+            note = (cfg.prompt.disclaimer_live if self.settings.live and cfg.prompt.disclaimer_live else cfg.prompt.disclaimer).strip()
+            answer += ("\n\n" + note) if note else ""
             payload = (s1.action_payload if s1 and s1.action_payload is not None else {"intent_hash": intent_hash})
             if disposition == Disposition.AUTO_EXECUTE:
                 binding = self.binder.approve(intent.tenant_id, intent.domain, intent.action, payload)

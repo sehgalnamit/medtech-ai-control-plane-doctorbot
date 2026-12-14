@@ -51,8 +51,10 @@ def normalise(text: str) -> list[str]:
 
 
 class SemanticResolver:
-    def __init__(self, vocab_dir: Path | str | None = None):
+    def __init__(self, vocab_dir: Path | str | None = None, *, rxnorm_path: Path | str | None = None, devices_path: Path | str | None = None):
         self.dir = Path(vocab_dir) if vocab_dir else VOCAB_DIR
+        self._rxnorm_path = Path(rxnorm_path) if rxnorm_path else None
+        self._devices_path = Path(devices_path) if devices_path else None
         self._index: dict[str, list[ResolvedConcept]] = {}
         self._max_n = 1
         self._by_rxcui: dict[str, ResolvedConcept] = {}
@@ -63,6 +65,16 @@ class SemanticResolver:
     # ---- loading ----------------------------------------------------------
     def _read(self, name: str) -> dict[str, Any]:
         return json.loads((self.dir / name).read_text(encoding="utf-8"))
+
+    def _read_rxnorm(self) -> dict[str, Any]:
+        if self._rxnorm_path is not None:
+            return json.loads(self._rxnorm_path.read_text(encoding="utf-8"))
+        return self._read("rxnorm.json")
+
+    def _read_devices(self) -> dict[str, Any]:
+        if self._devices_path is not None:
+            return json.loads(self._devices_path.read_text(encoding="utf-8"))
+        return self._read("imdrf_gmdn.json")
 
     def _add(self, surface: str, c: ResolvedConcept) -> None:
         toks = normalise(surface)
@@ -75,7 +87,7 @@ class SemanticResolver:
             bucket.append(c.model_copy(update={"matched_text": surface}))
 
     def _load(self) -> None:
-        rx = self._read("rxnorm.json")
+        rx = self._read_rxnorm()
         self._rx = rx["concepts"]
         for d in self._rx:
             base = dict(vocab="RxNorm", code=d["rxcui"], extra={"slug": d["slug"], "atc": d["atc"], "class": d["class"]})
@@ -115,7 +127,7 @@ class SemanticResolver:
             self._add(d["sctid"], c.model_copy(update={"match_type": "code"}))
             for s in [d["name"], *d["synonyms"]]:
                 self._add(s, c)
-        for d in self._read("imdrf_gmdn.json")["concepts"]:
+        for d in self._read_devices()["concepts"]:
             c = ResolvedConcept(vocab="IMDRF/GMDN", code=d["gmdn_code"], name=d["name"], kind="device", node_id=f"dev:{d['slug']}",
                                 extra={"imdrf_category": d["imdrf_category"], "slug": d["slug"]})
             self._add(d["gmdn_code"], c.model_copy(update={"match_type": "code"}))

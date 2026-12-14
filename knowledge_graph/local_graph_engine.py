@@ -98,6 +98,21 @@ class LocalGraphEngine:
         }
         return [SearchHit(vertex=self._v[i], score=s) for i, s in hybrid_rank(docs, query, top_k)]
 
+    def delete_partition(self, partition_key: str) -> int:
+        """Remove every vertex/edge in a partition (used to refresh a tenant's uploaded catalogue)."""
+        with self._lock:
+            vids = [i for i, v in self._v.items() if v.partition_key == partition_key]
+            eids = [i for i, e in self._e.items() if e.partition_key == partition_key]
+            for i in vids:
+                del self._v[i]
+            for i in eids:
+                e = self._e.pop(i)
+                if i in self._out.get(e.source_id, []):
+                    self._out[e.source_id].remove(i)
+                if i in self._in.get(e.target_id, []):
+                    self._in[e.target_id].remove(i)
+        return len(vids) + len(eids)
+
     # ---- ops --------------------------------------------------------------
     def stats(self) -> dict[str, int]:
         by_type: dict[str, int] = {}

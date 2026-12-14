@@ -23,19 +23,27 @@ azure = [
     "azure-identity>=1.16",
     "gremlinpython>=3.7",
 ]
+gcp = [
+    "google-auth>=2.29",
+]
 dev = [
     "pytest>=8.0",
 ]
 
 [tool.setuptools.packages.find]
-include = ["core*", "ontology*", "memory*", "knowledge_graph*", "domains*", "connectors*", "api*", "demo*"]
+include = ["core*", "ontology*", "memory*", "knowledge_graph*", "domains*", "connectors*", "api*", "demo*", "ingest*", "workflow*"]
 
 [tool.setuptools.package-data]
 ontology = ["vocabularies/*.json"]
-connectors = ["data/*.json"]
+connectors = ["data/*.json", "data/*.yaml", "data/*.csv"]
 domains = ["*/domain.yaml"]
+api = ["static/*.html"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not live and not live_llm'"
+markers = [
+    "live: calls the real public APIs (openFDA, RxNav); opt in with RUN_LIVE=1",
+    "live_llm: calls a real LLM endpoint; opt in with RUN_LIVE_LLM=1",
+]

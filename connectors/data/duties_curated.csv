@@ -1,0 +1,9 @@
+hs_code,destination,rate_pct,verified,source,note
+901819,EU_MDR,0,false,curated - confirm via EU TARIC with a customs broker,CN 9018 19 patient monitoring equipment (expected duty-free; VERIFY)
+901832,EU_MDR,0,false,curated - confirm via EU TARIC with a customs broker,CN 9018 32 needles/cannulae/infusion (expected duty-free; VERIFY)
+401519,EU_MDR,0,false,curated - confirm via EU TARIC with a customs broker,CN 4015 19 gloves (rate must be VERIFIED before use)
+902000,EU_MDR,0,false,curated - confirm via EU TARIC with a customs broker,CN 9020 respirators (rate must be VERIFIED before use)
+901819,SG_HSA,0,false,curated - Singapore customs duty is nil for nearly all goods (GST not modelled),VERIFY at customs.gov.sg
+901832,SG_HSA,0,false,curated - Singapore customs duty is nil for nearly all goods (GST not modelled),VERIFY at customs.gov.sg
+401519,SG_HSA,0,false,curated - Singapore customs duty is nil for nearly all goods (GST not modelled),VERIFY at customs.gov.sg
+902000,SG_HSA,0,false,curated - Singapore customs duty is nil for nearly all goods (GST not modelled),VERIFY at customs.gov.sg

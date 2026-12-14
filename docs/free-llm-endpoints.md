@@ -102,6 +102,18 @@ AZURE_OPENAI_API_KEY=<key>          # leave empty to use Entra ID (DefaultAzureC
 The gateway calls the v1 API at `<endpoint>/openai/v1/chat/completions` with the deployment name as the model.
 `infra/azure/main.bicep` provisions this keyless (Entra ID + managed identity) with private endpoints.
 
+## 7. Google Vertex AI (credits / production)
+
+```
+LLM_PROVIDER=vertex_ai
+VERTEX_PROJECT=<gcp project id>
+VERTEX_LOCATION=us-central1
+LLM_MODEL_NAME=google/gemini-2.0-flash
+```
+
+Needs `pip install ".[gcp]"` and Application Default Credentials (`gcloud auth application-default login`, or the Cloud Run service account). No API key is used.
+The free Gemini API (option 5) is the zero-cost alternative. See [deployment-gcp.md](deployment-gcp.md) for the Terraform deployment.
+
 ## What "works" means: the citation contract
 
 The model must (a) use only supplied facts, (b) end every claim with its `[C#]` tags, (c) copy numbers verbatim. The **critic**

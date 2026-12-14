@@ -1,0 +1,1965 @@
+[
+ {
+  "url": "https://api.fda.gov/device/510k.json",
+  "params": {
+   "search": "k_number:\"K262876\"",
+   "limit": 1
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-11-30",
+    "results": {
+     "skip": 0,
+     "limit": 1,
+     "total": 1
+    }
+   },
+   "results": [
+    {
+     "third_party_flag": "N",
+     "city": "Woodbridge",
+     "advisory_committee_description": "Cardiovascular",
+     "address_1": "1480 Us Hwy. 9 N., Suite 204",
+     "address_2": "",
+     "statement_or_summary": "Summary",
+     "product_code": "DQA",
+     "openfda": {
+      "registration_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3006979678",
+       "3011167030",
+       "3003879246",
+       "3014506106",
+       "3015276780"
+      ],
+      "fei_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3015191855",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3003076831",
+       "3006979678",
+       "3011167030",
+       "3003879246"
+      ],
+      "device_name": "Oximeter",
+      "medical_specialty_description": "Cardiovascular",
+      "regulation_number": "870.2700",
+      "device_class": "2"
+     },
+     "zip_code": "07095",
+     "applicant": "Soterix Medical, Inc.",
+     "decision_date": "2026-11-13",
+     "decision_code": "SESE",
+     "country_code": "US",
+     "device_name": "NIRSIT (NS1-H20AM)",
+     "advisory_committee": "CV",
+     "contact": "Gokce  Polack",
+     "expedited_review_flag": "",
+     "k_number": "K262876",
+     "state": "NJ",
+     "date_received": "2026-08-14",
+     "review_advisory_committee": "NE",
+     "postal_code": "07095",
+     "decision_description": "Substantially Equivalent",
+     "clearance_type": "Traditional"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6809/related.json",
+  "params": {
+   "tty": "BN"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "BN",
+      "conceptProperties": [
+       {
+        "rxcui": "1372692",
+        "name": "Kazano",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1372706",
+        "name": "Jentadueto",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1372730",
+        "name": "Kombiglyze",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1372738",
+        "name": "Janumet",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "151827",
+        "name": "Glucophage",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1545151",
+        "name": "Invokamet",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1592713",
+        "name": "Xigduo",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1664316",
+        "name": "Synjardy",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1992686",
+        "name": "Segluromet",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "2359280",
+        "name": "Trijardy",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "2677156",
+        "name": "Zituvimet",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "405304",
+        "name": "Riomet",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.fda.gov/drug/label.json",
+  "params": {
+   "search": "openfda.generic_name.exact:\"ASPIRIN\"",
+   "limit": 40,
+   "sort": "effective_time:desc"
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-11",
+    "results": {
+     "skip": 0,
+     "limit": 40,
+     "total": 358
+    }
+   },
+   "results": [
+    {
+     "do_not_use": [
+      "Do not use if you are allergic to aspirin or any other pain reliever/fever reducer if you have ever had an allergic reaction to this product or any of its ingredients"
+     ],
+     "dosage_and_administration": [
+      "Directions do not take more than directed drink a full glass of water with each dose adults and children 12 years and over: take 1 to 2 tablets every 4 hours not to exceed 12 tablets in 24 hours unless directed by a doctor children under 12 years: do not use unless directed by a doctor"
+     ],
+     "set_id": "ae9d9977-7576-4894-8a32-454828abec9a",
+     "id": "96219e5d-00ae-4969-ab6f-0d5c8655e4de",
+     "effective_time": "20261204",
+     "version": "10",
+     "openfda": {
+      "application_number": [
+       "M013"
+      ],
+      "brand_name": [
+       "aspirin pain relief"
+      ],
+      "generic_name": [
+       "ASPIRIN"
+      ],
+      "manufacturer_name": [
+       "Rite Aid Corporation"
+      ],
+      "product_ndc": [
+       "11822-2270"
+      ],
+      "product_type": [
+       "HUMAN OTC DRUG"
+      ],
+      "route": [
+       "ORAL"
+      ],
+      "substance_name": [
+       "ASPIRIN"
+      ],
+      "rxcui": [
+       "198467"
+      ],
+      "spl_id": [
+       "96219e5d-00ae-4969-ab6f-0d5c8655e4de"
+      ],
+      "spl_set_id": [
+       "ae9d9977-7576-4894-8a32-454828abec9a"
+      ],
+      "package_ndc": [
+       "11822-2270-4"
+      ],
+      "is_original_packager": [
+       true
+      ],
+      "upc": [
+       "0011822423007"
+      ],
+      "nui": [
+       "N0000000160",
+       "N0000008836",
+       "M0001335",
+       "N0000175722",
+       "N0000175578",
+       "N0000008832"
+      ],
+      "pharm_class_moa": [
+       "Cyclooxygenase Inhibitors [MoA]"
+      ],
+      "pharm_class_pe": [
+       "Decreased Prostaglandin Production [PE]",
+       "Decreased Platelet Aggregation [PE]"
+      ],
+      "pharm_class_cs": [
+       "Anti-Inflammatory Agents, Non-Steroidal [CS]"
+      ],
+      "pharm_class_epc": [
+       "Nonsteroidal Anti-inflammatory Drug [EPC]",
+       "Platelet Aggregation Inhibitor [EPC]"
+      ],
+      "unii": [
+       "R16CO5Y76E"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json",
+  "params": {
+   "rxcui": "6809",
+   "relaSource": "ATC"
+  },
+  "body": {
+   "rxclassDrugInfoList": {
+    "rxclassDrugInfo": [
+     {
+      "minConcept": {
+       "rxcui": "1043562",
+       "name": "metformin / saxagliptin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1243019",
+       "name": "linagliptin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1368384",
+       "name": "alogliptin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1486436",
+       "name": "dapagliflozin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1545149",
+       "name": "canagliflozin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1664314",
+       "name": "empagliflozin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1992684",
+       "name": "ertugliflozin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "2117292",
+       "name": "dapagliflozin / metformin / saxagliptin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "2281864",
+       "name": "empagliflozin / linagliptin / metformin",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "607999",
+       "name": "metformin / pioglitazone",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "614348",
+       "name": "metformin / rosiglitazone",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BD",
+       "className": "Combinations of oral blood glucose lowering drugs",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "6809",
+       "name": "metformin",
+       "tty": "IN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A10BA",
+       "className": "Biguanides",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json",
+  "params": {
+   "rxcui": "1191",
+   "relaSource": "ATC"
+  },
+  "body": {
+   "rxclassDrugInfoList": {
+    "rxclassDrugInfo": [
+     {
+      "minConcept": {
+       "rxcui": "1191",
+       "name": "aspirin",
+       "tty": "IN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "A01AD",
+       "className": "Other agents for local oral treatment",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1191",
+       "name": "aspirin",
+       "tty": "IN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "B01AC",
+       "className": "Platelet aggregation inhibitors excl. heparin",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "1191",
+       "name": "aspirin",
+       "tty": "IN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "N02BA",
+       "className": "Salicylic acid and derivatives",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     },
+     {
+      "minConcept": {
+       "rxcui": "135095",
+       "name": "aspirin / codeine",
+       "tty": "MIN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "N02AJ",
+       "className": "Opioids in combination with non-opioid analgesics",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "warfarin",
+   "search": 1
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "11289"
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6809/properties.json",
+  "params": {},
+  "body": {
+   "properties": {
+    "rxcui": "6809",
+    "name": "metformin",
+    "synonym": "",
+    "tty": "IN",
+    "language": "ENG",
+    "suppress": "N",
+    "umlscui": ""
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/11289/related.json",
+  "params": {
+   "tty": "DF"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "DF",
+      "conceptProperties": [
+       {
+        "rxcui": "317541",
+        "name": "Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1191/related.json",
+  "params": {
+   "tty": "DF"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "DF",
+      "conceptProperties": [
+       {
+        "rxcui": "10312",
+        "name": "Delayed Release Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1535727",
+        "name": "Effervescent Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1540453",
+        "name": "Granules for Oral Solution",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316942",
+        "name": "Disintegrating Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316943",
+        "name": "Extended Release Oral Capsule",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316965",
+        "name": "Oral Capsule",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316968",
+        "name": "Oral Solution",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316978",
+        "name": "Rectal Suppository",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "317541",
+        "name": "Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "346289",
+        "name": "Oral Powder",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "402499",
+        "name": "Chewing Gum",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "91058",
+        "name": "Chewable Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/11289/related.json",
+  "params": {
+   "tty": "BN"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "BN",
+      "conceptProperties": [
+       {
+        "rxcui": "202421",
+        "name": "Coumadin",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "405155",
+        "name": "Jantoven",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "warfarin",
+   "search": 0
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "11289"
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://api.fda.gov/device/510k.json",
+  "params": {
+   "search": "product_code:\"DQA\"",
+   "limit": 1,
+   "sort": "decision_date:desc"
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-11-30",
+    "results": {
+     "skip": 0,
+     "limit": 1,
+     "total": 729
+    }
+   },
+   "results": [
+    {
+     "third_party_flag": "N",
+     "city": "Woodbridge",
+     "advisory_committee_description": "Cardiovascular",
+     "address_1": "1480 Us Hwy. 9 N., Suite 204",
+     "address_2": "",
+     "statement_or_summary": "Summary",
+     "product_code": "DQA",
+     "openfda": {
+      "registration_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3006979678",
+       "3011167030",
+       "3003879246",
+       "3014506106",
+       "3015276780"
+      ],
+      "fei_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3015191855",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3003076831",
+       "3006979678",
+       "3011167030",
+       "3003879246"
+      ],
+      "device_name": "Oximeter",
+      "medical_specialty_description": "Cardiovascular",
+      "regulation_number": "870.2700",
+      "device_class": "2"
+     },
+     "zip_code": "07095",
+     "applicant": "Soterix Medical, Inc.",
+     "decision_date": "2026-11-13",
+     "decision_code": "SESE",
+     "country_code": "US",
+     "device_name": "NIRSIT (NS1-H20AM)",
+     "advisory_committee": "CV",
+     "contact": "Gokce  Polack",
+     "expedited_review_flag": "",
+     "k_number": "K262876",
+     "state": "NJ",
+     "date_received": "2026-08-14",
+     "review_advisory_committee": "NE",
+     "postal_code": "07095",
+     "decision_description": "Substantially Equivalent",
+     "clearance_type": "Traditional"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1191/properties.json",
+  "params": {},
+  "body": {
+   "properties": {
+    "rxcui": "1191",
+    "name": "aspirin",
+    "synonym": "",
+    "tty": "IN",
+    "language": "ENG",
+    "suppress": "N",
+    "umlscui": ""
+   }
+  }
+ },
+ {
+  "url": "https://api.fda.gov/drug/label.json",
+  "params": {
+   "search": "openfda.generic_name.exact:\"METFORMIN\"",
+   "limit": 40,
+   "sort": "effective_time:desc"
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-11",
+    "results": {
+     "skip": 0,
+     "limit": 40,
+     "total": 5
+    }
+   },
+   "results": [
+    {
+     "boxed_warning": [
+      "WARNING: LACTIC ACIDOSIS Postmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias. The onset of metformin-associated lactic acidosis is often subtle, accompanied only by nonspecific symptoms such as malaise, myalgias, respiratory distress, somnolence, and abdominal pain. Metformin-associated lactic acidosis was characterized by elevated blood lactate levels (> 5 mmol/Liter), anion gap acidosis (without evidence of ketonuria or ketonemia), an increased lactate/pyruvate ratio; and metformin plasma levels generally > 5 mcg/mL [ see Warnings and Precautions (5.1) ]. Risk factors for metformin-associated lactic acidosis include renal impairment, concomitant use of certain drugs (e.g., carbonic anhydrase inhibitors such as topiramate), age 65 years old or greater, having a radiological study with contrast, surgery and other procedures, hypoxic states (e.g., acute congestive heart failure), excessive alcohol intake, hepatic impairment, and mitochondrial diseases [see Warnings and Precautions (5.1) ] . Steps to reduce the risk of and manage metformin-associated lactic acidosis in these high risk groups are "
+     ],
+     "dosage_and_administration": [
+      "2 DOSAGE AND ADMINISTRATION \u2022 Swallow metformin hydrochloride extended-release tablets whole and never crush, cut or chew ( 2.1 ) \u2022 Starting dose: 500 mg orally once daily with the evening meal ( 2.1 ) \u2022 Increase the dose in increments of 500 mg weekly, up to a maximum of 2000 mg once daily with the evening meal ( 2.1 ) \u2022 Patients receiving metformin hydrochloride (HCl) tablets may be switched to metformin hydrochloride extended-release tablets once daily at the same total daily dose, up to 2000 mg once daily ( 2.1 ) Renal Impairment: \u2022 Prior to initiation, assess renal function with estimated glomerular filtration rate (eGFR) ( 2.2 ) o Do not use in patients with eGFR below 30 mL/minute/1.73 m 2 ( 2.2 ) o Initiation is not recommended in patients with eGFR between 30 to 45 mL/minute/1.73 m 2 ( 2.2 ) o Assess risk/benefit of continuing if eGFR falls below 45 mL/minute/1.73 m 2 ( 2.2 ) o Discontinue if eGFR falls below 30 mL/minute/1.73 m 2 ( 2.2 ) Discontinuation for Iodinated Contrast Imaging Procedures: \u2022 Metformin hydrochloride extended-release tablets may need to be discontinued at time of, or prior to, iodinated contrast imaging procedures ( 2.3 ) 2.1 Adult Dosage and Administ"
+     ],
+     "contraindications": [
+      "4 CONTRAINDICATIONS Metformin hydrochloride extended-release tablets are contraindicated in patients with: \u2022 Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 ) [ see Warnings and Precautions (5.1) ]. \u2022 Hypersensitivity to metformin. \u2022 Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma. \u2022 Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 ) ( 4 , 5.1 ) \u2022 Hypersensitivity to metformin ( 4 ) \u2022 Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma ( 4 )"
+     ],
+     "drug_interactions": [
+      "7 DRUG INTERACTIONS Table 2 presents clinically significant drug interactions with metformin hydrochloride extended-release tablets. Table 2: Clinically Significant Drug Interactions with Metformin Hydrochloride Extended-Release Tablets Carbonic Anhydrase Inhibitors Clinical Impact: Carbonic anhydrase inhibitors frequently cause a decrease in serum bicarbonate and induce non-anion gap, hyperchloremic metabolic acidosis. Concomitant use of these drugs with metformin hydrochloride extended-release tablets may increase the risk for lactic acidosis. Intervention: Consider more frequent monitoring of these patients. Examples: Topiramate, zonisamide, acetazolamide or dichlorphenamide. Drugs that Reduce Metformin Clearance Clinical Impact: Concomitant use of drugs that interfere with common renal tubular transport systems involved in the renal elimination of metformin (e.g., organic cationic transporter-2 [OCT2]/multidrug and toxin extrusion [MATE] inhibitors) could increase systemic exposure to metformin and may increase the risk for lactic acidosis [see Clinical Pharmacology (12.3) ]. Intervention: Consider the benefits and risks of concomitant use with metformin hydrochloride extended-",
+      "Drug Interactions In Vivo Assessment of Drug Interactions Table 5: Effect of Coadministered Drug on Plasma Metformin Systemic Exposure Coadministered Drug Dose of Coadministered Drug All metformin hydrochloride and coadministered drugs were given as single doses Dose of Metformin Hydrochloride Geometric Mean Ratio (ratio with/without coadministered drug) No Effect = 1.00 AUC AUC = AUC inf C max No dosing adjustments required for the following: Glyburide 5 mg 850 mg metformin 0.91 Ratio of arithmetic means 0.93 Furosemide 40 mg 850 mg metformin 1.09 1.22 Nifedipine 10 mg 850 mg metformin 1.16 1.21 Propranolol 40 mg 850 mg metformin 0.90 0.94 Ibuprofen 400 mg 850 mg metformin 1.05 1.07 Cationic drugs eliminated by renal tubular secretion may reduce metformin elimination [ See Warnings and Precautions (5.1) and Drug Interactions (7) . ] Cimetidine 400 mg 850 mg metformin 1.40 1.61 Carbonic anhydrase inhibitors may cause metabolic acidosis [ See Warnings and Precautions (5.1) and Drug Interactions (7) .] Topiramate 5 mg At steady state with topiramate 100 mg every 12 hours and metformin 500 mg every 12 hours; AUC = AUC 0-12h 5 mg metformin 1.25 1.17 Table 6: Effect of Metformin on Coad"
+     ],
+     "set_id": "7e41818c-60e9-4bcf-9586-7bb8d33d5e89",
+     "id": "88a13bb5-a5b6-46be-b935-a4e2e187ea93",
+     "effective_time": "20260915",
+     "version": "11",
+     "openfda": {
+      "application_number": [
+       "ANDA200690"
+      ],
+      "brand_name": [
+       "Metformin Hydrochloride"
+      ],
+      "generic_name": [
+       "METFORMIN"
+      ],
+      "manufacturer_name": [
+       "Mylan Pharmaceuticals Inc."
+      ],
+      "product_ndc": [
+       "0378-6001",
+       "0378-6002"
+      ],
+      "product_type": [
+       "HUMAN PRESCRIPTION DRUG"
+      ],
+      "route": [
+       "ORAL"
+      ],
+      "substance_name": [
+       "METFORMIN HYDROCHLORIDE"
+      ],
+      "rxcui": [
+       "1807894",
+       "1807917"
+      ],
+      "spl_id": [
+       "88a13bb5-a5b6-46be-b935-a4e2e187ea93"
+      ],
+      "spl_set_id": [
+       "7e41818c-60e9-4bcf-9586-7bb8d33d5e89"
+      ],
+      "package_ndc": [
+       "0378-6002-91",
+       "0378-6001-91"
+      ],
+      "is_original_packager": [
+       true
+      ],
+      "upc": [
+       "0303786002917",
+       "0303786001910"
+      ],
+      "unii": [
+       "786Z46389E"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.fda.gov/device/classification.json",
+  "params": {
+   "search": "device_name:\"Oximeter\"",
+   "limit": 50
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-11-30",
+    "results": {
+     "skip": 0,
+     "limit": 50,
+     "total": 13
+    }
+   },
+   "results": [
+    {
+     "third_party_flag": "Y",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "NLF",
+     "openfda": {
+      "k_number": [
+       "K012715",
+       "K092368",
+       "K083719",
+       "K012344",
+       "K201699",
+       "K111773",
+       "K191018",
+       "K063661",
+       "K211138",
+       "K081238",
+       "K012622",
+       "K222019"
+      ],
+      "registration_number": [
+       "1417592",
+       "3020163307",
+       "2030624",
+       "3011353843",
+       "2011171",
+       "1018470",
+       "3018094310",
+       "2029015",
+       "9610849",
+       "3030153385",
+       "3011024991",
+       "3004415095"
+      ],
+      "fei_number": [
+       "3002299608",
+       "1417592",
+       "3020163307",
+       "3000206435",
+       "3011353843",
+       "2011171",
+       "3002681132",
+       "3003076831",
+       "1018470",
+       "3018094310",
+       "3030153385",
+       "3002807391"
+      ]
+     },
+     "review_panel": "AN",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Reprocessed",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "same as DQA except reprocessed. Reprocessing validation data for this device type must be included in a 510(k) submission. (70 FR 56911, available at https://www.govinfo.gov/content/pkg/FR-2005-09-29/pdf/05-19510.pdf).",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "OCH",
+     "openfda": {
+      "registration_number": [
+       "3008573045",
+       "3008830133",
+       "3019805289",
+       "3016170326",
+       "3003741676",
+       "3021244152",
+       "3043744662",
+       "3011353843",
+       "3002303857",
+       "3020924771",
+       "3022946813",
+       "3032013079"
+      ],
+      "fei_number": [
+       "3008573045",
+       "3008830133",
+       "3019805289",
+       "3016170326",
+       "3003741676",
+       "3021244152",
+       "3043744662",
+       "3011353843",
+       "3002303857",
+       "3020924771",
+       "3022946813",
+       "3032013079"
+      ]
+     },
+     "review_panel": "CV",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Infrared, Sporting, Aviation",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "Solely for use with sporting and aviation activities.  Intended to monitor heart rate during exercise.",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "7"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Ineligible",
+     "product_code": "OLK",
+     "openfda": {
+      "k_number": [
+       "K214115",
+       "K211498"
+      ],
+      "registration_number": [
+       "3031506335",
+       "3017953405",
+       "3004415095"
+      ],
+      "fei_number": [
+       "3031506335",
+       "3017953405",
+       "3004415095"
+      ]
+     },
+     "review_panel": "AN",
+     "medical_specialty": "CV",
+     "device_name": "Pulse Oximeter For Over-The-Counter Use",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "Non-wearable, fingertip pulse oximeter intended for over-the-counter use for non-continuous monitoring",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "DPZ",
+     "openfda": {
+      "k_number": [
+       "K914595",
+       "K944760",
+       "K042675",
+       "K010718",
+       "K942752",
+       "K845051",
+       "K862426",
+       "K012333",
+       "K850494",
+       "K810363",
+       "K040831"
+      ],
+      "registration_number": [
+       "3021343210",
+       "2025816",
+       "3027256461",
+       "1722070",
+       "9710602",
+       "3026998289",
+       "3001570235",
+       "1651104",
+       "8020893",
+       "3006713849",
+       "3011353843",
+       "3013513377"
+      ],
+      "fei_number": [
+       "3021343210",
+       "2025816",
+       "3027256461",
+       "3026998289",
+       "3001570235",
+       "3002807850",
+       "3006713849",
+       "3011353843",
+       "3013513377",
+       "3014461810",
+       "2011171",
+       "3008483389"
+      ]
+     },
+     "review_panel": "AN",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Ear",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "",
+     "regulation_number": "870.2710",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "PGJ",
+     "openfda": {
+      "registration_number": [
+       "3021140321",
+       "3020978007",
+       "3030671608",
+       "3013053058",
+       "3011420269",
+       "3043744662",
+       "3008959444",
+       "3020924771",
+       "3032013079",
+       "3042989733",
+       "3033530347",
+       "3007499349"
+      ],
+      "fei_number": [
+       "3021140321",
+       "3020978007",
+       "3030671608",
+       "3013053058",
+       "3011420269",
+       "3043744662",
+       "3008959444",
+       "3020924771",
+       "3032013079",
+       "3042989733",
+       "3033530347",
+       "3006979678"
+      ]
+     },
+     "review_panel": "AN",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Wellness",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "Pulse oximeter intended for wellness use.",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "7"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Ineligible",
+     "product_code": "MMA",
+     "openfda": {
+      "pma_number": [
+       "P020028",
+       "P000016",
+       "P990053"
+      ]
+     },
+     "review_panel": "OB",
+     "medical_specialty": "",
+     "device_name": "Oximeter, Fetal Pulse",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Unknown",
+     "device_class": "3",
+     "definition": "",
+     "regulation_number": "",
+     "implant_flag": "N",
+     "submission_type_id": "2"
+    },
+    {
+     "third_party_flag": "Y",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "NMD",
+     "openfda": {
+      "registration_number": [
+       "1018470"
+      ],
+      "fei_number": [
+       "1018470"
+      ],
+      "k_number": [
+       "K100523",
+       "K111007"
+      ]
+     },
+     "review_panel": "CV",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Tissue Saturation, Reprocessed",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "Reprocessing validation data for this device type must be included in a 510(k) submission. (70 FR 56911, available at https://www.govinfo.gov/content/pkg/FR-2005-09-29/pdf/05-19510.pdf).",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "Y",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "DQE",
+     "openfda": {
+      "k_number": [
+       "K905458",
+       "K091268",
+       "K760234",
+       "K053609",
+       "K110167",
+       "K864745",
+       "K926450",
+       "K901736",
+       "K062999",
+       "K060093",
+       "K172423",
+       "K140129"
+      ],
+      "registration_number": [
+       "2025816",
+       "1721676",
+       "3008483389",
+       "3013596024",
+       "1713468",
+       "1720929",
+       "3006082230",
+       "1018233",
+       "1314417",
+       "3004832480",
+       "9617594",
+       "3013500228"
+      ],
+      "fei_number": [
+       "2025816",
+       "1721676",
+       "3008483389",
+       "3013596024",
+       "1713468",
+       "3000203466",
+       "1720929",
+       "3006082230",
+       "1018233",
+       "1314417",
+       "3004832480",
+       "3003081151"
+      ]
+     },
+     "review_panel": "CV",
+     "medical_specialty": "CV",
+     "device_name": "Catheter, Oximeter, Fiber-Optic",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "",
+     "regulation_number": "870.1230",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Ineligible",
+     "product_code": "QEM",
+     "openfda": {
+      "k_number": [
+       "K182242"
+      ],
+      "registration_number": [
+       "3007616088",
+       "9710602",
+       "3001570235",
+       "1651104",
+       "8020893",
+       "1000314502",
+       "3008202779",
+       "3004105270",
+       "3018094310",
+       "3012359877",
+       "3004832480",
+       "3007137598"
+      ],
+      "fei_number": [
+       "3007616088",
+       "3002807850",
+       "3001570235",
+       "1000314502",
+       "3008202779",
+       "3004105270",
+       "3018094310",
+       "3000203466",
+       "3003081151",
+       "3012359877",
+       "3004832480",
+       "3007137598"
+      ]
+     },
+     "review_panel": "NE",
+     "medical_specialty": "CV",
+     "device_name": "Cerebral Oximeter",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "Oximeter to measure cerebral tissue saturation",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "Y",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "MUD",
+     "openfda": {
+      "k_number": [
+       "K214072",
+       "K061619",
+       "K091452",
+       "K143675",
+       "K223651",
+       "K090807",
+       "K073656",
+       "K233488",
+       "K190334",
+       "K141234",
+       "K061848",
+       "K163070"
+      ],
+      "registration_number": [
+       "3021343210",
+       "8030476",
+       "3007616088",
+       "3009673645",
+       "9710602",
+       "9615817",
+       "3042165671",
+       "3001570235",
+       "1651104",
+       "8020893",
+       "3011353843",
+       "3013944123"
+      ],
+      "fei_number": [
+       "3021343210",
+       "3007616088",
+       "3002808127",
+       "3009673645",
+       "3042165671",
+       "3002807850",
+       "3001570235",
+       "3011353843",
+       "3013944123",
+       "3009771004",
+       "2011171",
+       "1000314502"
+      ]
+     },
+     "review_panel": "SU",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter, Tissue Saturation",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "Y",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "GLY",
+     "openfda": {
+      "k_number": [
+       "K993104",
+       "K952725",
+       "K895466",
+       "K050014",
+       "K955013"
+      ],
+      "registration_number": [
+       "3006198300",
+       "2431530",
+       "3007358963",
+       "9610126",
+       "3004102403",
+       "3011979858",
+       "3004193489",
+       "3037000637",
+       "1217183",
+       "3023162659",
+       "3003795116",
+       "1219029"
+      ],
+      "fei_number": [
+       "3006198300",
+       "2431530",
+       "3007358963",
+       "3004102403",
+       "3011979858",
+       "3004193489",
+       "3002806559",
+       "3037000637",
+       "1217183",
+       "3023162659",
+       "3003795116",
+       "1219029"
+      ]
+     },
+     "review_panel": "HE",
+     "medical_specialty": "HE",
+     "device_name": "Oximeter To Measure Hemoglobin",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Hematology",
+     "device_class": "2",
+     "definition": "",
+     "regulation_number": "864.7500",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    },
+    {
+     "third_party_flag": "N",
+     "life_sustain_support_flag": "N",
+     "gmp_exempt_flag": "N",
+     "summary_malfunction_reporting": "Eligible",
+     "product_code": "DQA",
+     "openfda": {
+      "k_number": [
+       "K100020",
+       "K100403",
+       "K971273",
+       "K103285",
+       "K183556",
+       "K933519",
+       "K113865",
+       "K052693",
+       "K132402",
+       "K960614",
+       "K203812",
+       "K032949"
+      ],
+      "registration_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3006979678",
+       "3011167030",
+       "3003879246",
+       "3014506106",
+       "3015276780"
+      ],
+      "fei_number": [
+       "",
+       "3012251275",
+       "3009490946",
+       "3015191855",
+       "3020163307",
+       "3007389703",
+       "3009001657",
+       "3013689228",
+       "3003076831",
+       "3006979678",
+       "3011167030",
+       "3003879246"
+      ]
+     },
+     "review_panel": "AN",
+     "medical_specialty": "CV",
+     "device_name": "Oximeter",
+     "review_code": "",
+     "unclassified_reason": "",
+     "medical_specialty_description": "Cardiovascular",
+     "device_class": "2",
+     "definition": "",
+     "regulation_number": "870.2700",
+     "implant_flag": "N",
+     "submission_type_id": "1"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.fda.gov/drug/label.json",
+  "params": {
+   "search": "openfda.generic_name.exact:\"WARFARIN\"",
+   "limit": 40,
+   "sort": "effective_time:desc"
+  },
+  "body": {
+   "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-11",
+    "results": {
+     "skip": 0,
+     "limit": 40,
+     "total": 29
+    }
+   },
+   "results": [
+    {
+     "boxed_warning": [
+      "WARNING: BLEEDING RISK \u2022 Warfarin sodium can cause major or fatal bleeding [see Warnings and Precautions (5.1) ] . \u2022 Perform regular monitoring of INR in all treated patients [see Dosage and Administration (2.1) ] . \u2022 Drugs, dietary changes, and other factors affect INR levels achieved with warfarin sodium therapy [see Drug Interactions (7) ] . \u2022 Instruct patients about prevention measures to minimize risk of bleeding and to report signs and symptoms of bleeding [see Patient Counseling Information (17) ] . WARNING: BLEEDING RISK See full prescribing information for complete boxed warning. \u2022 Warfarin sodium can cause major or fatal bleeding. (5.1) \u2022 Perform regular monitoring of INR in all treated patients. (2.1) \u2022 Drugs, dietary changes, and other factors affect INR levels achieved with warfarin sodium therapy. (7) \u2022 Instruct patients about prevention measures to minimize risk of bleeding and to report signs and symptoms of bleeding. (17)"
+     ],
+     "dosage_and_administration": [
+      "2 DOSAGE AND ADMINISTRATION \u2022 Individualize dosing regimen for each patient, and adjust based on INR response. (2.1, 2.2) \u2022 Knowledge of genotype can inform initial dose selection. (2.3) \u2022 Monitoring: Obtain daily INR determinations upon initiation until stable in the therapeutic range. Obtain subsequent INR determinations every 1 to 4 weeks. (2.4) \u2022 Review conversion instructions from other anticoagulants. ( 2.8 ) 2.1 Individualized Dosing The dosage and administration of warfarin sodium tablets must be individualized for each patient according to the patient\u2019s International Normalized Ratio (INR) response to the drug. Adjust the dose based on the patient\u2019s INR and the condition being treated. Consult the latest evidence-based clinical practice guidelines regarding the duration and intensity of anticoagulation for the indicated conditions. 2.2 Recommended Target INR Ranges and Durations for Individual Indications An INR of greater than 4.0 appears to provide no additional therapeutic benefit in most patients and is associated with a higher risk of bleeding. Venous Thromboembolism (including deep venous thrombosis [DVT] and PE) Adjust the warfarin dose to maintain a target INR of 2"
+     ],
+     "contraindications": [
+      "4 CONTRAINDICATIONS Warfarin sodium is contraindicated in: \u2022 Pregnancy Warfarin sodium is contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see Warnings and Precautions (5.7) and Use in Specific Populations (8.1 )] . Warfarin sodium can cause fetal harm when administered to a pregnant woman. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ] . Warfarin sodium is contraindicated in patients with: \u2022 Hemorrhagic tendencies or blood dyscrasias \u2022 Recent or contemplated surgery of the central nervous system or eye, or traumatic surgery resulting in large open surfaces [see Warnings and Precautions (5.8) ] \u2022 Bleeding tendencies associated with: \u2022 \u2212 Active ulceration or overt bleeding of the gastrointestinal, genito"
+     ],
+     "drug_interactions": [
+      "7 DRUG INTERACTIONS \u2022 Concomitant use of drugs that increase bleeding risk, antibiotics, antifungals, botanical (herbal) products, and inhibitors and inducers of CYP2C9, 1A2, or 3A4. ( 7 ) \u2022 Consult labeling of all concurrently used drugs for complete information about interactions with warfarin sodium or increased risks for bleeding. (7) 7.1 General Information Drugs may interact with warfarin sodium through pharmacodynamic or pharmacokinetic mechanisms. Pharmacodynamic mechanisms for drug interactions with warfarin sodium are synergism (impaired hemostasis, reduced clotting factor synthesis), competitive antagonism (vitamin K), and alteration of the physiologic control loop for vitamin K metabolism (hereditary resistance). Pharmacokinetic mechanisms for drug interactions with warfarin sodium are mainly enzyme induction, enzyme inhibition, and reduced plasma protein binding. It is important to note that some drugs may interact by more than one mechanism. More frequent INR monitoring should be performed when starting or stopping other drugs, including botanicals, or when changing dosages of other drugs, including drugs intended for short-term use (e.g., antibiotics, antifungals, co"
+     ],
+     "set_id": "ac117f50-8e67-4203-8d97-e53dd0687c20",
+     "id": "95bc01ad-a6a0-4c79-9219-a0d28337cc6f",
+     "effective_time": "20261103",
+     "version": "3",
+     "openfda": {
+      "application_number": [
+       "ANDA202202"
+      ],
+      "brand_name": [
+       "Warfarin Sodium"
+      ],
+      "generic_name": [
+       "WARFARIN"
+      ],
+      "manufacturer_name": [
+       "Preferred Pharmaceuticals Inc."
+      ],
+      "product_ndc": [
+       "68788-8402"
+      ],
+      "product_type": [
+       "HUMAN PRESCRIPTION DRUG"
+      ],
+      "route": [
+       "ORAL"
+      ],
+      "substance_name": [
+       "WARFARIN SODIUM"
+      ],
+      "rxcui": [
+       "855312"
+      ],
+      "spl_id": [
+       "95bc01ad-a6a0-4c79-9219-a0d28337cc6f"
+      ],
+      "spl_set_id": [
+       "ac117f50-8e67-4203-8d97-e53dd0687c20"
+      ],
+      "package_ndc": [
+       "68788-8402-3",
+       "68788-8402-6",
+       "68788-8402-9",
+       "68788-8402-1"
+      ],
+      "original_packager_product_ndc": [
+       "65162-763"
+      ],
+      "unii": [
+       "6153CWM0CL"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "metformin",
+   "search": 1
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "235743",
+     "6809"
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/11289/properties.json",
+  "params": {},
+  "body": {
+   "properties": {
+    "rxcui": "11289",
+    "name": "warfarin",
+    "synonym": "",
+    "tty": "IN",
+    "language": "ENG",
+    "suppress": "N",
+    "umlscui": ""
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1191/related.json",
+  "params": {
+   "tty": "BN"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "BN",
+      "conceptProperties": [
+       {
+        "rxcui": "1052413",
+        "name": "Pamprin Max Formula",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1053324",
+        "name": "Stanback Headache Powder Reformulated Jan 2011",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1247393",
+        "name": "BC Arthritis",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1247398",
+        "name": "BC Original Formula",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1303154",
+        "name": "Arthriten Inflammatory Pain",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1312950",
+        "name": "Bromo Seltzer Antacid Pain Reliever",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1358848",
+        "name": "Exaprin",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1361397",
+        "name": "Backaid IPF",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1372693",
+        "name": "Ascomp",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1593111",
+        "name": "Excedrin PM Triple Action",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1600986",
+        "name": "Aspi-Cor",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "1665357",
+        "name": "Durlaza",
+        "synonym": "",
+        "tty": "BN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6809/related.json",
+  "params": {
+   "tty": "DF"
+  },
+  "body": {
+   "relatedGroup": {
+    "rxcui": null,
+    "conceptGroup": [
+     {
+      "tty": "DF",
+      "conceptProperties": [
+       {
+        "rxcui": "316945",
+        "name": "Extended Release Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "316968",
+        "name": "Oral Solution",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       },
+       {
+        "rxcui": "317541",
+        "name": "Oral Tablet",
+        "synonym": "",
+        "tty": "DF",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "metformin",
+   "search": 0
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "6809"
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json",
+  "params": {
+   "rxcui": "11289",
+   "relaSource": "ATC"
+  },
+  "body": {
+   "rxclassDrugInfoList": {
+    "rxclassDrugInfo": [
+     {
+      "minConcept": {
+       "rxcui": "11289",
+       "name": "warfarin",
+       "tty": "IN"
+      },
+      "rxclassMinConceptItem": {
+       "classId": "B01AA",
+       "className": "Vitamin K antagonists",
+       "classType": "ATC1-4"
+      },
+      "rela": "",
+      "relaSource": "ATC"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "aspirin",
+   "search": 1
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "1191"
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json",
+  "params": {
+   "name": "aspirin",
+   "search": 0
+  },
+  "body": {
+   "idGroup": {
+    "rxnormId": [
+     "1191"
+    ]
+   }
+  }
+ }
+]

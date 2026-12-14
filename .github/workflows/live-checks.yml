@@ -1,0 +1,32 @@
+name: live-checks
+
+# Manual only: calls real public APIs (openFDA, RxNav) and, if secrets are set, a real free-tier LLM. Not run on push.
+on:
+  workflow_dispatch:
+    inputs:
+      llm_provider:
+        description: "LLM provider (free_cloud, vertex_ai, azure_openai, openai_compatible)"
+        default: free_cloud
+      llm_model:
+        description: "Model name"
+        default: openai/gpt-4.1-mini
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Real public data sources
+        run: RUN_LIVE=1 pytest -m live tests/live/test_live_sources.py
+      - name: Real LLM contract test (skipped when no key is configured)
+        env:
+          RUN_LIVE_LLM: "1"
+          LLM_PROVIDER: ${{ inputs.llm_provider }}
+          LLM_MODEL_NAME: ${{ inputs.llm_model }}
+          FREE_LLM_BASE_URL: ${{ secrets.FREE_LLM_BASE_URL }}
+          FREE_LLM_API_KEY: ${{ secrets.FREE_LLM_API_KEY }}
+        run: pytest -m live_llm tests/live/test_live_llm.py -s

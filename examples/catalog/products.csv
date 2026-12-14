@@ -1,0 +1,5 @@
+supplier_id,supplier_name,country,product_id,product_name,device,unit_price_usd,moq,lead_time_days,hs_code,freight_per_unit_usd
+S-100,Meridian Pulse Devices Ltd,MY,P-1001,MP-100 Fingertip Pulse Oximeter,pulse_oximeter,18.50,500,30,901819,0.35
+S-100,Meridian Pulse Devices Ltd,MY,P-1002,MP-200 Clinical Pulse Oximeter,pulse_oximeter,26.00,200,21,901819,0.45
+S-200,Harbor Glove Manufacturing Co,TH,P-2001,HG-300 Nitrile Exam Gloves (box of 100),nitrile_gloves,3.10,5000,21,401519,0.06
+S-300,Alpine Respiratory Supplies GmbH,DE,P-3001,AR-95 Surgical N95 Respirator,n95_respirator,0.62,10000,20,902000,0.02

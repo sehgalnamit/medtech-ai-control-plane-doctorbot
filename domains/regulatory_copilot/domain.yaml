@@ -49,6 +49,9 @@ prompt:
   disclaimer: >
     Note: Illustrative regulatory checklist for decision support. Not legal or regulatory advice; confirm against the
     current regulation text, guidance and notified-body / agency requirements.
+  disclaimer_live: >
+    Note: Regulatory decision support, not legal or regulatory advice. US class, regulation number and product code come from
+    FDA public data; checklists and EU/SG mappings are curated summaries - confirm against current regulation text and agency guidance.
 
 routing:
   deterministic_only_actions: []

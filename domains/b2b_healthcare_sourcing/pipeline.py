@@ -86,8 +86,13 @@ class B2BSourcingDomain(BaseDomain):
             signals.append(Signal(code="NO_COMPLIANT_SUPPLIER", message=f"no supplier satisfies {JUR_NAMES.get(dest, dest)} certification for {dv.name} at quantity {qty}"))
             return System1Result(facts=fb.items, citations=cb.items, signals=signals, structured=structured, resolved_node_ids=nodes | {dv.id})
 
+        duty_notes: list[str] = []
         for c in eligible:
-            duty_pct = _d(p["duty_pct"].get(c["prod"].properties["hs_code"], {}).get(dest, p["duty_pct_default"]))
+            hs = str(c["prod"].properties["hs_code"])
+            duty_pct, note = self._duty(svc, hs, dest, p)
+            c["duty_note"] = note
+            if note:
+                duty_notes.append(note)
             c["landed"] = svc.tools.call("landed_cost_calculator", landed_cost, _d(c["prod"].properties["unit_price_usd"]), c["qty"],
                                          _d(c["prod"].properties["freight_per_unit_usd"]), duty_pct, incoterm, p)
         eligible.sort(key=lambda c: (c["landed"]["per_unit"], c["sup"].id))
@@ -113,6 +118,16 @@ class B2BSourcingDomain(BaseDomain):
 
         if best["qty"] != qty:
             signals.append(Signal(code="MOQ_UPLIFT", message=f"requested {qty} units raised to MOQ {best['qty']} (commitment change)"))
+        if best.get("duty_note"):
+            code = "DUTY_UNKNOWN" if best["duty_note"].startswith("No duty rate") else "DUTY_UNVERIFIED"
+            fb.add(f"Duty caveat: {best['duty_note']}", [c3])
+            signals.append(Signal(code=code, message=best["duty_note"]))
+        for cert, edges in best["certs"]:
+            ver = cert.properties.get("verification")
+            if ver and ver.get("status") not in ("verified", "verified_manual"):
+                c4 = cb.add(edges=edges, anchor=cert, snippet=f"{cert.name} verification {ver.get('status')}", source_url=cert.source_url)
+                fb.add(f"Certificate {cert.name} is NOT independently verified ({ver.get('status')}: {ver.get('detail')}).", [c4])
+                signals.append(Signal(code="CERT_UNVERIFIED", message=f"{cert.name}: {ver.get('status')} - {ver.get('detail')}", detail={"cert": cert.id}))
         if best["expiring"]:
             signals.append(Signal(code="CERT_EXPIRING_SOON", message=f"a supplier certificate expires within {p['expiring_soon_days']} days", detail={"supplier": sup.id}))
         ceiling = intent.params.get("price_ceiling_usd")
@@ -135,6 +150,19 @@ class B2BSourcingDomain(BaseDomain):
     def execute(self, payload: dict[str, Any]) -> dict[str, Any]:
         return {"status": "quote_issued", "quote_id": "Q-" + hash_payload(payload)[:10].upper(), "total_usd": payload["landed_total"],
                 "supplier_id": payload["supplier_id"], "valid_until": payload["valid_until"]}
+
+    @staticmethod
+    def _duty(svc: Services, hs: str, dest: str, params: dict[str, Any]) -> tuple[Decimal, str]:
+        """(rate, caveat). Live mode uses the duty table; unverified or missing rates are flagged, never silently assumed."""
+        if svc.duties is None:
+            return _d(params["duty_pct"].get(hs, {}).get(dest, params["duty_pct_default"])), ""
+        row = svc.duties.lookup(hs, dest)
+        if row is None:
+            return Decimal("0"), f"No duty rate for HS {hs} to {dest} is on file; 0% was assumed and MUST be confirmed"
+        rate = _d(row["rate_pct"]) / 100
+        if not row["verified"]:
+            return rate, f"Duty rate {row['rate_pct']}% for HS {hs} to {dest} is UNVERIFIED ({row['source']})"
+        return rate, ""
 
     # --------------------------------------------------------------------------
     def _evaluate_candidates(self, dv, dest: str, qty: int, allow_uplift: bool, svc: Services, cb: CitationBook, fb: FactBook,

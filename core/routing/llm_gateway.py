@@ -132,6 +132,25 @@ class AzureOpenAIProvider(OpenAICompatProvider):
         return h
 
 
+class VertexAIProvider(OpenAICompatProvider):
+    """Vertex AI Gemini via its OpenAI-compatible endpoint; ADC / workload identity, no API key."""
+
+    def __init__(self, project: str, location: str, model: str):
+        base = f"https://{location}-aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{location}/endpoints/openapi"
+        super().__init__("vertex_ai", base, "", model, billable=True)
+        self._creds: Any = None
+
+    def _headers(self) -> dict[str, str]:
+        import google.auth  # lazy: pip install .[gcp]
+        from google.auth.transport.requests import Request
+
+        if self._creds is None:
+            self._creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        if not self._creds.valid:
+            self._creds.refresh(Request())
+        return {"Content-Type": "application/json", "Authorization": f"Bearer {self._creds.token}"}
+
+
 class LLMGateway:
     def __init__(self, provider: Provider, settings: Settings, fallback: Provider | None = None):
         self.provider, self.settings = provider, settings
@@ -145,6 +164,8 @@ class LLMGateway:
         name = s.llm_provider
         if name == "azure_openai" and s.azure_openai_endpoint and s.azure_openai_deployment:
             p = AzureOpenAIProvider(s.azure_openai_endpoint, s.azure_openai_deployment, s.azure_openai_api_key)
+        elif name == "vertex_ai" and s.vertex_project:
+            p = VertexAIProvider(s.vertex_project, s.vertex_location, s.llm_model_name or "google/gemini-2.0-flash")
         elif name == "openai_compatible" and s.openai_api_key:
             p = OpenAICompatProvider("openai_compatible", s.openai_base_url, s.openai_api_key, s.llm_model_name or "gpt-4o-mini", billable=True)
         elif name == "ollama":

@@ -1,0 +1,47 @@
+# Structured rules that FDA labels state only as prose. CURATED by hand from the cited label sections:
+# a clinician must verify each rule against the current label before clinical use. Applied only to drugs that were
+# actually ingested from openFDA; each rule is attached with its source so the critic/UX can show provenance.
+version: 1
+dosing_rules:
+  metformin:
+    source: "FDA metformin labelling, Dosage and Administration 2.2 (renal impairment, eGFR-based)"
+    rule:
+      type: renal_egfr
+      bands:
+        - {egfr_min: 45, text: "Standard dosing; maximum 2550 mg/day", max_daily_mg: 2550}
+        - {egfr_min: 30, egfr_max: 45, text: "Initiation not recommended; if continuing, assess benefit/risk, maximum 1000 mg/day", max_daily_mg: 1000}
+        - {egfr_max: 30, text: "Contraindicated", contraindicated: true}
+  amoxicillin:
+    source: "FDA amoxicillin labelling, Dosage in renal impairment"
+    rule:
+      type: renal_crcl
+      bands:
+        - {crcl_min: 30, text: "No adjustment"}
+        - {crcl_min: 10, crcl_max: 30, text: "250 mg or 500 mg every 12 hours; do not use the 875 mg tablet"}
+        - {crcl_max: 10, text: "250 mg or 500 mg every 24 hours; do not use the 875 mg tablet"}
+  acetaminophen:
+    source: "FDA acetaminophen labelling, weight-based dosing (verify product: IV vs oral)"
+    rule:
+      type: weight_based
+      mg_per_kg_per_dose: 15
+      max_single_dose_mg: 1000
+      max_daily_mg: 4000
+      interval_hours: 6
+
+contraindications:   # drug slug -> ICD-10 code (must exist in ontology/vocabularies/icd10.json)
+  - {drug: warfarin, condition: Z33, note: "Contraindicated in pregnancy except in women with mechanical heart valves (label section 4)"}
+  - {drug: aspirin, condition: K25.9, note: "Avoid with active GI ulcer or bleeding"}
+  - {drug: metformin, condition: N18.5, note: "Contraindicated when eGFR is below 30 mL/min/1.73m2"}
+  - {drug: metformin, condition: N18.4, note: "Contraindicated when eGFR is below 30 mL/min/1.73m2"}
+  - {drug: lisinopril, condition: Z33, note: "Fetal toxicity (boxed warning)"}
+  - {drug: spironolactone, condition: E87.5, note: "Contraindicated in hyperkalemia"}
+  - {drug: ibuprofen, condition: K25.9, note: "Contraindicated with active GI ulcer or bleeding"}
+  - {drug: simvastatin, condition: K76.9, note: "Contraindicated in active liver disease"}
+  - {drug: simvastatin, condition: Z33, note: "Contraindicated in pregnancy"}
+  - {drug: methotrexate, condition: Z33, note: "Embryo-fetal toxicity (boxed warning)"}
+  - {drug: acetaminophen, condition: K76.9, note: "Avoid in severe hepatic impairment"}
+
+biomarker_thresholds:   # drug slug -> LOINC
+  - {drug: metformin, loinc: "62238-1", comparator: lt, threshold: 30, unit: "mL/min/1.73m2", action: "Contraindicated", required_for_dosing: true}
+  - {drug: spironolactone, loinc: "2823-3", comparator: gt, threshold: 5.0, unit: "mmol/L", action: "Contraindicated (hyperkalemia)", required_for_dosing: false}
+  - {drug: methotrexate, loinc: "62238-1", comparator: lt, threshold: 30, unit: "mL/min/1.73m2", action: "Avoid; high toxicity risk", required_for_dosing: false}

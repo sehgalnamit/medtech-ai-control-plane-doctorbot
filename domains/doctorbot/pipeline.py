@@ -141,7 +141,9 @@ class DoctorBotDomain(BaseDomain):
                     p = h.vertex.properties
                     cid = cb.add(edges=[h.edge], anchor=h.vertex, snippet=f"{e.ing.name} routes {p['routes']} forms {p['dose_forms']}")
                     flags = (" Boxed warning present." if p.get("boxed_warning") else "") + (" Hazardous drug handling applies." if p.get("hazardous") else "")
-                    fb.add(f"{name} routes: {', '.join(p['routes'])}; dose forms: {', '.join(p['dose_forms'])}; strengths: {', '.join(p['strengths'])}.{flags}", [cid])
+                    parts = [f"routes: {', '.join(p['routes'])}" if p.get("routes") else "", f"dose forms: {', '.join(p['dose_forms'])}" if p.get("dose_forms") else "",
+                             f"strengths: {', '.join(p['strengths'])}" if p.get("strengths") else ""]
+                    fb.add(f"{name} " + "; ".join(x for x in parts if x) + f".{flags}", [cid])
 
         # ---- monograph sections (temporal filter + supersession) -------------
         hops = [h for h in g.neighbors(e.ing.id, t, a, labels=[EdgeLabel.HAS_SECTION], direction="out")

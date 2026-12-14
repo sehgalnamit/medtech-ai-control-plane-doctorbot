@@ -56,6 +56,10 @@ RULES: dict[str, tuple[str, str, str, str, list[tuple[str, str, list[str]]]]] = 
     "US_FDA:class_i": ("US_FDA", "Registration and listing (general controls)", "Class I", "21 CFR Part 807", [
         ("establishment_registration", "21 CFR 807.20", ALL), ("device_description", "21 CFR 807.25", ALL), ("labeling", "21 CFR Part 801", ALL),
     ]),
+    "US_FDA:pma_class_iii": ("US_FDA", "Premarket Approval (PMA)", "Class III", "21 CFR 814.20", [
+        ("device_description", "21 CFR 814.20(b)(3)", ALL), ("performance_testing", "21 CFR 814.20(b)(6)", ALL), ("labeling", "21 CFR 814.20(b)(10)", ALL),
+        ("risk_management", "ISO 14971", ALL), ("clinical_evaluation_report", "21 CFR 814.20(b)(6)(ii) clinical investigations", ALL),
+    ]),
     "EU_MDR:class_i": ("EU_MDR", "Self-declaration of conformity", "Class I", "Regulation (EU) 2017/745 Art. 52(7)", [
         ("technical_documentation", "Annex II", ALL), ("gspr_checklist", "Annex I", ALL), ("declaration_of_conformity", "Annex IV", ALL),
         ("udi_registration", "Art. 27", ALL), ("risk_management", "Annex I Ch. I", ALL), ("labeling", "Annex I Ch. III", ALL),
@@ -101,7 +105,8 @@ def _vid(kind: str, key: str) -> str:
     return f"{kind}:{key}"
 
 
-def seed_regulatory(graph: GraphStore, resolver: SemanticResolver | None = None) -> dict[str, int]:
+def seed_regulatory(graph: GraphStore, resolver: SemanticResolver | None = None, device_concepts: list[dict[str, Any]] | None = None) -> dict[str, int]:
+    """`device_concepts` (live mode): FDA-ingested device concepts replace the synthetic device list; US class comes from FDA data."""
     resolver = resolver or SemanticResolver()
     pk = GLOBAL_REGULATORY
     n = {"rules": 0, "docs": 0, "devices": 0}
@@ -164,21 +169,41 @@ def seed_regulatory(graph: GraphStore, resolver: SemanticResolver | None = None)
     graph.upsert_edge(Edge(id=edge_id(EdgeLabel.SUPERSEDED_BY, old, "rule:EU_MDR:class_iib"), label=EdgeLabel.SUPERSEDED_BY,
                            source_id=old, target_id="rule:EU_MDR:class_iib", partition_key=pk, effective_date=EFF))
 
-    for slug, mapping in CLASSIFICATION.items():
-        c = resolver.lookup_code("IMDRF/GMDN", next(d for d in _gmdn() if d["slug"] == slug)["gmdn_code"])
-        graph.upsert_vertex(Vertex(
-            id=f"dev:{slug}", vtype=VertexType.DEVICE, name=c.name if c else slug, partition_key=pk, effective_date=date(2010, 1, 1),
-            codes={"GMDN-illustrative": c.code if c else "", "IMDRF": (c.extra.get("imdrf_category", "") if c else "")},
-            properties={"slug": slug, "synonyms": _synonyms(slug)},
-        ))
+    live_devices = {c["slug"]: c for c in (device_concepts or [])}
+    work = {s: CLASSIFICATION.get(s, {}) for s in live_devices} if device_concepts is not None else dict(CLASSIFICATION)
+    for slug, mapping in work.items():
+        mapping = dict(mapping)
+        fda = live_devices.get(slug)
+        if fda is not None:
+            rule_for_class = {"1": "US_FDA:class_i", "2": "US_FDA:510k_class_ii", "3": "US_FDA:pma_class_iii"}.get(fda.get("fda_device_class", ""))
+            mapping.pop("US_FDA", None)
+            if rule_for_class:
+                mapping["US_FDA"] = rule_for_class
+            graph.upsert_vertex(Vertex(
+                id=f"dev:{slug}", vtype=VertexType.DEVICE, name=fda["name"], partition_key=pk, effective_date=date(2010, 1, 1),
+                codes={"FDA-product-code": fda["fda_product_code"], "IMDRF": fda.get("imdrf_category", "")}, source_url=fda.get("regulation_url"),
+                properties={"slug": slug, "synonyms": fda["synonyms"], "fda_product_code": fda["fda_product_code"], "fda_device_class": fda.get("fda_device_class"),
+                            "fda_regulation_number": fda.get("fda_regulation_number"), "k510_total": fda.get("k510_total")},
+            ))
+        else:
+            c = resolver.lookup_code("IMDRF/GMDN", next(d for d in _gmdn() if d["slug"] == slug)["gmdn_code"])
+            graph.upsert_vertex(Vertex(
+                id=f"dev:{slug}", vtype=VertexType.DEVICE, name=c.name if c else slug, partition_key=pk, effective_date=date(2010, 1, 1),
+                codes={"GMDN-illustrative": c.code if c else "", "IMDRF": (c.extra.get("imdrf_category", "") if c else "")},
+                properties={"slug": slug, "synonyms": _synonyms(slug)},
+            ))
         n["devices"] += 1
         for jur, rkey in mapping.items():
             rid = f"rule:{rkey}"
             rv = graph.get_vertex(rid, "__system__")
+            props: dict[str, Any] = {"jurisdiction": jur}
+            url = rv.source_url if rv else None
+            if fda is not None and jur == "US_FDA":
+                props.update(product_code=fda["fda_product_code"], regulation_number=fda.get("fda_regulation_number"), origin="openFDA device classification")
+                url = fda.get("regulation_url") or url
             graph.upsert_edge(Edge(
                 id=edge_id(EdgeLabel.CLASSIFIED_AS, f"dev:{slug}", rid), label=EdgeLabel.CLASSIFIED_AS, source_id=f"dev:{slug}", target_id=rid,
-                partition_key=pk, effective_date=rv.effective_date if rv else None, properties={"jurisdiction": jur},
-                source_url=rv.source_url if rv else None,
+                partition_key=pk, effective_date=rv.effective_date if rv else None, properties=props, source_url=url,
             ))
         if mapping.get("EU_MDR") == "EU_MDR:class_iib":  # historical MDD classification for as_of dates before MDR application
             graph.upsert_edge(Edge(

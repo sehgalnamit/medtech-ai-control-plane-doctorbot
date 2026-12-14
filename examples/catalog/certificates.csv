@@ -1,0 +1,8 @@
+supplier_id,cert_type,cert_number,valid_until,jurisdictions,scope,evidence_url
+S-100,FDA 510(k) clearance,K262876,2099-12-31,US_FDA,pulse_oximeter,https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262876
+S-100,ISO 13485:2016,CERT-MP-13485,2029-06-30,US_FDA;EU_MDR;SG_HSA,*,
+S-100,CE certificate (MDR),NB-0123-MP,2025-01-31,EU_MDR,pulse_oximeter,
+S-200,FDA registration and listing,REG-HG-4412,2099-12-31,US_FDA,nitrile_gloves,
+S-200,ISO 13485:2016,CERT-HG-13485,2029-01-31,US_FDA;EU_MDR;SG_HSA,*,
+S-300,CE certificate (MDR),NB-0456-AR,2029-03-31,EU_MDR,n95_respirator,
+S-300,ISO 13485:2016,CERT-AR-13485,2029-03-31,US_FDA;EU_MDR;SG_HSA,*,

@@ -31,7 +31,7 @@ def _f(name: str, default: float) -> float:
 
 
 class Settings(BaseModel):
-    llm_provider: Literal["mock", "ollama", "free_cloud", "openai_compatible", "azure_openai"] = "mock"
+    llm_provider: Literal["mock", "ollama", "free_cloud", "openai_compatible", "azure_openai", "vertex_ai"] = "mock"
     llm_model_name: str = ""
     llm_fallback_to_mock: bool = True
     phi_redaction: bool = True
@@ -47,8 +47,14 @@ class Settings(BaseModel):
     azure_openai_endpoint: str = ""
     azure_openai_api_key: str = ""
     azure_openai_deployment: str = ""
+    vertex_project: str = ""
+    vertex_location: str = "us-central1"
 
-    graph_backend: Literal["local", "cosmos"] = "local"
+    # demo = bundled synthetic data, in-memory | live = ingested real public data, persisted under data_dir
+    data_mode: Literal["demo", "live"] = "demo"
+    data_dir: str = "./data"
+    graph_backend: Literal["local", "sqlite", "cosmos"] = "local"
+    graph_db_path: str = ""
     cosmos_endpoint: str = ""
     cosmos_key: str = ""
     cosmos_database: str = "medtech_cp"
@@ -60,13 +66,30 @@ class Settings(BaseModel):
     audit_log_path: str = ""
     long_term_memory_path: str = ""
     api_keys: str = ""
+    admin_key: str = ""
     hitl_min_review_seconds: float = 5.0
+    openfda_api_key: str = ""
+
+    @property
+    def live(self) -> bool:
+        return self.data_mode == "live"
+
+    def data_path(self, *parts: str) -> Path:
+        return Path(self.data_dir).joinpath(*parts)
+
+    def graph_path(self) -> Path:
+        return Path(self.graph_db_path) if self.graph_db_path else self.data_path("graph.sqlite")
+
+    def ontology_paths(self) -> tuple[Path, Path]:
+        d = self.data_path("ontology")
+        return d / "rxnorm_ingested.json", d / "devices_ingested.json"
 
 
 def load_settings(env_file: str | Path | None = ".env") -> Settings:
     if env_file:
         _load_dotenv(Path(env_file))
     e = os.environ.get
+    mode = (e("DATA_MODE") or "demo").strip().lower()
     return Settings(
         llm_provider=(e("LLM_PROVIDER") or "mock").strip().lower(),  # type: ignore[arg-type]
         llm_model_name=e("LLM_MODEL_NAME", ""),
@@ -83,7 +106,12 @@ def load_settings(env_file: str | Path | None = ".env") -> Settings:
         azure_openai_endpoint=e("AZURE_OPENAI_ENDPOINT", ""),
         azure_openai_api_key=e("AZURE_OPENAI_API_KEY", ""),
         azure_openai_deployment=e("AZURE_OPENAI_DEPLOYMENT", ""),
-        graph_backend=(e("GRAPH_BACKEND") or "local").strip().lower(),  # type: ignore[arg-type]
+        vertex_project=e("VERTEX_PROJECT") or e("GOOGLE_CLOUD_PROJECT") or "",
+        vertex_location=e("VERTEX_LOCATION") or "us-central1",
+        data_mode=mode,  # type: ignore[arg-type]
+        data_dir=e("DATA_DIR") or "./data",
+        graph_backend=(e("GRAPH_BACKEND") or ("sqlite" if mode == "live" else "local")).strip().lower(),  # type: ignore[arg-type]
+        graph_db_path=e("GRAPH_DB_PATH", ""),
         cosmos_endpoint=e("COSMOS_ENDPOINT", ""),
         cosmos_key=e("COSMOS_KEY", ""),
         cosmos_database=e("COSMOS_DATABASE") or "medtech_cp",
@@ -94,5 +122,7 @@ def load_settings(env_file: str | Path | None = ".env") -> Settings:
         audit_log_path=e("AUDIT_LOG_PATH", ""),
         long_term_memory_path=e("LONG_TERM_MEMORY_PATH", ""),
         api_keys=e("API_KEYS", ""),
+        admin_key=e("ADMIN_KEY", ""),
         hitl_min_review_seconds=_f("HITL_MIN_REVIEW_SECONDS", 5.0),
+        openfda_api_key=e("OPENFDA_API_KEY", ""),
     )
