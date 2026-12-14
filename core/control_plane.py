@@ -21,6 +21,7 @@ from core.binding import ActionBinder, BindingError, hash_payload
 from connectors.duties import CURATED as CURATED_DUTIES
 from connectors.duties import DutyTable
 from core.occ import VersionedStateStore
+from workflow.clinical_validation import ValidationService
 from core.critic.citation_critic import CitationCritic
 from core.finops.circuit_breaker import CircuitBreakerTripped, RequestBreaker
 from core.finops.meter import FinOpsMeter, RequestRecord
@@ -86,6 +87,7 @@ class ControlPlane:
         }
         self.critic_bypass_count = 0
         self.duties: DutyTable | None = None
+        self.validation: Any = None
 
     # ------------------------------------------------------------------ build
     @classmethod
@@ -125,6 +127,8 @@ class ControlPlane:
         )
         if s.live:
             cp.duties = DutyTable.load(CURATED_DUTIES, s.data_path("duties.csv"))
+        cp.validation = ValidationService(cp, VersionedStateStore(s.data_path("validation.json")) if s.live else None,
+                                          min_cases=s.validation_min_cases, min_review_seconds=s.validation_min_review_seconds)
         return cp
 
     def isolated_probe(self) -> "ControlPlane":
@@ -380,6 +384,15 @@ class ControlPlane:
             audit_chain_valid=chain_ok, rubber_stamp_flags=len(flags), escalation_sla_breaches=len(self.queue.sla_breaches()),
             breakers_configured=all(self.registry.get(n).config.finops_limits.max_steps > 0 for n in self.registry.names()),
             gross_margin_pct=totals["gross_margin_pct"], avg_latency_ms=totals["avg_latency_ms"] if totals["requests"] else None,
-            **self.attestations,
+            **{**self.attestations,
+               "clinical_validation_signed_off": bool(self.validation and self.validation.is_signed_off()),
+               "data_licences_recorded": self._licences_clear()},
         )
         return evaluate_readiness(inp)
+
+    def _licences_clear(self) -> bool:
+        """Provenance is recorded for live data and no loaded source is restricted to non-commercial use."""
+        if not self.settings.live:
+            return False
+        st = self.data_status()
+        return bool(st["provenance"]) and not st["non_commercial_sources"]

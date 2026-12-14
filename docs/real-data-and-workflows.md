@@ -112,7 +112,7 @@ breaks the citation format is denied. `LIVE_LLM_MIN_PASS` (default 0.5) sets how
 
 ## Known gaps (explicit)
 
-* DDInter is non-commercial and has no mechanism text; replace it with a licensed interaction source before any commercial use.
+* DDInter is non-commercial and has no mechanism text; load a licensed feed with `--interaction-csv` (see [clinical-validation.md](clinical-validation.md)) before any commercial use.
 * Dosing bands and contraindication/lab rules cover a handful of drugs and are hand-curated; there is no automatic extraction from label prose.
 * Only the current label is stored (no label version history).
 * EU MDR / Singapore HSA classification is curated for a few devices; FDA data cannot derive it.

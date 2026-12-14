@@ -60,7 +60,7 @@ def test_ddinter_parsing_severity_mapping_and_graph_filter(tmp_path):
     assert [(a, b, lvl) for a, b, lvl in rows] == [("Warfarin", "Aspirin", "Major"), ("Aspirin", "Metformin", "Mild"), ("Warfarin", "Totallyunknowndrug", "Major")]
     g = SQLiteGraphEngine(tmp_path / "g.sqlite")
     res = ingest_ddi(g, rows, {"warfarin": "ing:warfarin", "aspirin": "ing:aspirin", "metformin": "ing:metformin"})
-    assert res == {"pairs": 2, "Major": 1, "Moderate": 0, "Mild": 1}  # the unknown-drug pair is dropped, "Unknown" level is dropped
+    assert res == {"pairs": 2, "unmatched": 1, "Major": 1, "Moderate": 0, "Mild": 1}  # the unknown-drug pair is dropped, "Unknown" level was dropped at parse
     e = g.get_edge("INTERACTS_WITH:ing:aspirin->ing:warfarin", "t")
     assert e.properties["severity"] == "Major" and "non-commercial" in e.properties["licence"]
 

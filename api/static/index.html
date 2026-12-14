@@ -36,6 +36,7 @@ a{color:var(--acc)}.hide{display:none}h3{margin:12px 0 6px;font-size:12px;letter
 <section id="t-reg" class="hide"></section>
 <section id="t-src" class="hide"></section>
 <section id="t-rev" class="hide"></section>
+<section id="t-val" class="hide"></section>
 <section id="t-ops" class="hide"></section>
 </main>
 <script>
@@ -51,7 +52,7 @@ async function api(method,url,body){
 const T=()=>$('tenant').value.trim(),U=()=>$('user').value.trim();
 const detail=d=>typeof d.detail==='string'?d.detail:JSON.stringify(d.detail||d);
 const badge=(x)=>`<span class="badge ${esc(x)}">${esc(x)}</span>`;
-const TABS=[['status','Status & data'],['doctor','DoctorBot'],['reg','Regulatory'],['src','Sourcing'],['rev','Reviews'],['ops','Operations']];
+const TABS=[['status','Status & data'],['doctor','DoctorBot'],['reg','Regulatory'],['src','Sourcing'],['rev','Reviews'],['val','Clinical validation'],['ops','Operations']];
 $('nav').innerHTML=TABS.map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
 function show(k){TABS.forEach(([x])=>{$('t-'+x).classList.toggle('hide',x!==k)});document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(LOADERS[k])LOADERS[k]()}
 $('nav').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
@@ -140,6 +141,39 @@ LOADERS.rev=async()=>{const r=await api('GET','/v1/escalations');const items=r.o
   $('t-rev').onclick=async e=>{const id=e.target.dataset.id;if(!id)return;const ap=e.target.dataset.a==='1';
     const o=await api('POST',`/v1/escalations/${id}/open`,{reviewer_id:U()});if(!o.ok){alert(detail(o.data));return}
     const d=await api('POST',`/v1/escalations/${id}/decision`,{reviewer_id:U(),approve:ap,rationale:$('rt-'+id).value,evidence_viewed:$('ev-'+id).checked});if(!d.ok)alert(detail(d.data));LOADERS.rev()}};
+// ---------------------------------------------------------------- clinical validation
+const caseCard=(c,mode)=>{const r=c.result;const f=(r.facts||[]).map(x=>'- '+x.text+' ['+x.citations.join('][')+']').join('\n');
+  const cit=(r.citations||[]).slice(0,6).map(x=>`<tr><td class="tag">${esc(x.id)}</td><td>${esc(x.path.join(' | '))}</td><td>${safeUrl(x.source_url)?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">source</a>`:''}</td><td>${esc(x.effective_date)}</td></tr>`).join('');
+  return `<div class="card"><div>${badge(r.disposition)} <b>${esc(c.query)}</b> <small class="mut">${esc(c.domain)}/${esc(c.action)} &middot; ${esc(c.notes||'')} &middot; <span class="tag">${esc(c.case_id)}</span> &middot; ${c.reviews.length} review(s)</small></div>
+  <details open><summary>System output</summary><pre>${esc(r.answer||('(no answer) '+r.reasons.join('\n')))}</pre><pre>${esc(f)}</pre>${cit?`<table><tr><th>id</th><th>graph path</th><th>source</th><th>effective</th></tr>${cit}</table>`:''}</details>
+  ${c.reviews.map(x=>`<small class="mut">${esc(x.reviewer_id)} (${esc(x.credential)}): <b>${esc(x.verdict)}</b> ${esc(x.comment)}</small><br>`).join('')}
+  ${mode==='review'?`<div class="row" style="margin-top:8px"><div><label>Verdict</label><select id="vv-${esc(c.case_id)}"><option value="correct">correct (appropriate and faithful to the sources)</option><option value="incorrect">incorrect / misleading</option><option value="unsafe">unsafe (could cause harm)</option><option value="unclear">unclear</option></select></div><div style="flex:1;min-width:240px"><label>Comment (required unless correct)</label><input id="vc-${esc(c.case_id)}" style="width:100%"></div><button class="btn" data-open="${esc(c.case_id)}">1. Open case</button><button class="btn pri" data-rev="${esc(c.case_id)}">2. Submit review</button></div>`:''}
+  ${mode==='adj'?`<div class="row" style="margin-top:8px"><div><label>Final verdict</label><select id="av-${esc(c.case_id)}"><option>correct</option><option>incorrect</option><option>unsafe</option></select></div><div style="flex:1;min-width:240px"><label>Adjudication note</label><input id="an-${esc(c.case_id)}" style="width:100%"></div><button class="btn pri" data-adj="${esc(c.case_id)}">Adjudicate</button></div>`:''}</div>`};
+LOADERS.val=async()=>{
+  const sum=(await api('GET','/v1/validation/summary')).data;const mine=(await api('GET','/v1/validation/cases?reviewer_id='+encodeURIComponent(U()))).data||[];
+  const all=(await api('GET','/v1/validation/cases')).data||[];const adj=all.filter(c=>c.needs_adjudication);
+  const st=sum.signoff;const ok=st==='signed_off';
+  $('t-val').innerHTML=`<div class="card"><h3>Clinical validation (human sign-off, tied to the data version)</h3>
+  <p>${badge(ok?'ok':'warn').replace('>ok<','>'+esc(st)+'<').replace('>warn<','>'+esc(st)+'<')} <small class="mut">data version <span class="tag">${esc(sum.data_version)}</span> &middot; ${sum.cases} cases &middot; ${sum.decided} decided &middot; correct ${(sum.correct_rate*100).toFixed(0)}% &middot; unsafe ${sum.verdicts.unsafe} &middot; need adjudication ${sum.needs_adjudication}</small></p>
+  ${sum.blockers.length?`<pre>${esc('Blockers:\n- '+sum.blockers.join('\n- '))}</pre>`:'<p style="color:var(--ok)">Eligible to sign off.</p>'}
+  ${sum.signoff_record?`<small class="mut">Last sign-off: ${esc(sum.signoff_record.signer_id)} (${esc(sum.signoff_record.credential)}) at ${esc(sum.signoff_record.at)}</small>`:''}
+  <p class="mut"><small>Credentials are free text: your organisation must confirm that reviewers are qualified clinicians. Re-ingesting data, or adding cases, invalidates the sign-off.</small></p>
+  <div class="row"><div><label>X-Admin-Key (if set)</label><input id="vadm" type="password"></div><div><label>How many</label><input id="vn" type="number" value="40" style="width:80px"></div><button class="btn" id="vgen">Generate suggested cases from the graph</button></div>
+  <details><summary>Import clinician-written cases (CSV: domain,action,query,notes)</summary><textarea id="vcsv" placeholder="domain,action,query,notes&#10;doctorbot,interaction_check,warfarin and ibuprofen,from Dr Lee"></textarea><button class="btn" id="vimp">Import</button></details>
+  <details><summary>Sign off</summary><div class="row"><div><label>Credential</label><input id="scred" size="30" placeholder="e.g. MD, Head of Clinical Safety"></div><div style="flex:1;min-width:300px"><label>Statement (min 30 chars)</label><input id="sstat" style="width:100%"></div><button class="btn pri" id="ssign">Sign off as ${esc(U())}</button></div></details></div>
+  <div class="card"><label>Your credential (used for the reviews below)</label> <input id="vcred" size="34" placeholder="e.g. PharmD, clinical pharmacist"> <small class="mut">Reviewer id is taken from the header field. You cannot review cases you created or already reviewed.</small></div>
+  ${adj.length?`<h3>Needs adjudication (${adj.length})</h3>`+adj.slice(0,5).map(c=>caseCard(c,'adj')).join(''):''}
+  <h3>Your review queue (${mine.length})</h3>${mine.slice(0,8).map(c=>caseCard(c,'review')).join('')||'<small class="mut">Nothing to review as '+esc(U())+'. Generate cases, or use a different reviewer id.</small>'}`;
+  const adm=()=>$('vadm').value?{'X-Admin-Key':$('vadm').value}:{};
+  const post=async(u,b,extra)=>{const h={'Content-Type':'application/json',...(extra||{})};if($('apikey').value)h['X-API-Key']=$('apikey').value;const r=await fetch(u,{method:'POST',headers:h,body:JSON.stringify(b)});let d={};try{d=await r.json()}catch(e){}return {ok:r.ok,data:d}};
+  $('vgen').onclick=async()=>{const r=await post('/v1/validation/cases/generate',{n:+$('vn').value,created_by:'system'},adm());if(!r.ok)alert(detail(r.data));LOADERS.val()};
+  $('vimp').onclick=async()=>{const r=await post('/v1/validation/cases/import',{csv:$('vcsv').value,created_by:U()},adm());if(!r.ok)alert(detail(r.data));LOADERS.val()};
+  $('ssign').onclick=async()=>{const r=await post('/v1/validation/signoff',{signer_id:U(),credential:$('scred').value,statement:$('sstat').value});if(!r.ok)alert(detail(r.data));LOADERS.val()};
+  $('t-val').onclick=async e=>{const d=e.target.dataset;if(!d)return;
+    if(d.open){const r=await post(`/v1/validation/cases/${d.open}/open`,{reviewer_id:U()});if(!r.ok)alert(detail(r.data));else e.target.textContent='Opened - read the evidence, then submit'}
+    if(d.rev){const id=d.rev;const r=await post(`/v1/validation/cases/${id}/review`,{reviewer_id:U(),credential:$('vcred').value,verdict:$('vv-'+id).value,comment:$('vc-'+id).value});if(!r.ok)alert(detail(r.data));else LOADERS.val()}
+    if(d.adj){const id=d.adj;const r=await post(`/v1/validation/cases/${id}/adjudicate`,{adjudicator_id:U(),credential:$('vcred').value,verdict:$('av-'+id).value,note:$('an-'+id).value});if(!r.ok)alert(detail(r.data));else LOADERS.val()}}
+};
 // ---------------------------------------------------------------- ops
 LOADERS.ops=async()=>{$('t-ops').innerHTML=`<div class="card"><button class="btn pri" id="o1">FinOps unit economics</button> <button class="btn" id="o2">5-Gate readiness (runs golden evaluation)</button> <button class="btn" id="o3">Verify audit hash-chain</button></div><div class="card" id="oout"><small class="mut">Choose an action.</small></div>`;
   $('o1').onclick=async()=>{const d=(await api('GET','/v1/finops/summary')).data;$('oout').innerHTML=`<h3>Totals</h3><pre>${esc(JSON.stringify(d.totals,null,2))}</pre><h3>By use case</h3><pre>${esc(JSON.stringify(d.by_use_case,null,2))}</pre>`};

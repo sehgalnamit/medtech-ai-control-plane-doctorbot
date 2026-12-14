@@ -69,6 +69,8 @@ class Settings(BaseModel):
     admin_key: str = ""
     hitl_min_review_seconds: float = 5.0
     openfda_api_key: str = ""
+    validation_min_cases: int = 30
+    validation_min_review_seconds: float = 10.0
 
     @property
     def live(self) -> bool:
@@ -125,4 +127,6 @@ def load_settings(env_file: str | Path | None = ".env") -> Settings:
         admin_key=e("ADMIN_KEY", ""),
         hitl_min_review_seconds=_f("HITL_MIN_REVIEW_SECONDS", 5.0),
         openfda_api_key=e("OPENFDA_API_KEY", ""),
+        validation_min_cases=int(_f("VALIDATION_MIN_CASES", 30)),
+        validation_min_review_seconds=_f("VALIDATION_MIN_REVIEW_SECONDS", 10.0),
     )

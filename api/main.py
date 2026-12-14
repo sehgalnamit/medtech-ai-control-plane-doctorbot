@@ -158,6 +158,8 @@ def readiness(cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
     """5-Gate readiness. Gate 1 is computed live from the golden evaluation on an isolated control plane."""
     probe = cp.isolated_probe()
     cases = live_golden_cases() if cp.settings.live else default_golden_cases()
+    if cp.validation is not None and cp.validation.is_signed_off():
+        cases = cases + cp.validation.golden_cases()  # clinician-validated cases become regression tests
     golden = run_golden(probe, cases)
     cp.critic_bypass_count = critic_bypass_probe(cp.settings)
     report = cp.readiness(golden)
@@ -414,6 +416,112 @@ def example_file(name: str) -> Any:
     if not p.exists():
         raise HTTPException(status_code=404, detail="example files are not packaged in this deployment")
     return PlainTextResponse(p.read_text(encoding="utf-8"))
+
+
+class GenerateCases(BaseModel):
+    n: int = 40
+    created_by: str = "system"
+
+
+class ImportCases(BaseModel):
+    csv: str
+    created_by: str = "clinician"
+
+
+class OpenCase(BaseModel):
+    reviewer_id: str
+
+
+class CaseReview(BaseModel):
+    reviewer_id: str
+    credential: str
+    verdict: str
+    comment: str = ""
+
+
+class CaseAdjudication(BaseModel):
+    adjudicator_id: str
+    credential: str
+    verdict: str
+    note: str
+
+
+class SignOff(BaseModel):
+    signer_id: str
+    credential: str
+    statement: str
+
+
+def _val(cp: ControlPlane) -> Any:
+    return cp.validation
+
+
+def _validation_call(fn, *a, **kw):
+    from workflow.clinical_validation import ValidationError
+
+    try:
+        return fn(*a, **kw)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="unknown case") from None
+    except ValidationError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.get("/v1/validation/summary")
+def validation_summary(cp: ControlPlane = Depends(get_cp)) -> dict[str, Any]:
+    return _val(cp).summary()
+
+
+@app.post("/v1/validation/cases/generate")
+def validation_generate(req: GenerateCases, cp: ControlPlane = Depends(get_cp), _: None = Depends(admin_ok)) -> dict[str, Any]:
+    ids = _val(cp).add_suggested(req.n, req.created_by)
+    cp.audit.append("validation_cases_generated", {"added": len(ids)})
+    return {"added": len(ids), "case_ids": ids}
+
+
+@app.post("/v1/validation/cases/import")
+def validation_import(req: ImportCases, cp: ControlPlane = Depends(get_cp), _: None = Depends(admin_ok)) -> dict[str, Any]:
+    out = _validation_call(_val(cp).import_csv, req.csv, req.created_by)
+    cp.audit.append("validation_cases_imported", {"imported": out["imported"]})
+    return out
+
+
+@app.get("/v1/validation/cases")
+def validation_cases(reviewer_id: str = "", cp: ControlPlane = Depends(get_cp), _: str | None = Depends(auth_tenant)) -> list[dict[str, Any]]:
+    v = _val(cp)
+    cases = v.next_for(reviewer_id) if reviewer_id else sorted(v.cases(), key=lambda c: c["created_at"])
+    return [{**c, "final_verdict": v.final_verdict(c), "needs_adjudication": v.needs_adjudication(c)} for c in cases]
+
+
+@app.post("/v1/validation/cases/{case_id}/open")
+def validation_open(case_id: str, req: OpenCase, cp: ControlPlane = Depends(get_cp), _: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    return _validation_call(_val(cp).open_case, case_id, req.reviewer_id)
+
+
+@app.post("/v1/validation/cases/{case_id}/review")
+def validation_review(case_id: str, req: CaseReview, cp: ControlPlane = Depends(get_cp), _: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    out = _validation_call(_val(cp).review, case_id, req.reviewer_id, req.credential, req.verdict, req.comment)
+    cp.audit.append("validation_review", {"case_id": case_id, "reviewer": req.reviewer_id, "verdict": req.verdict})
+    return out
+
+
+@app.post("/v1/validation/cases/{case_id}/adjudicate")
+def validation_adjudicate(case_id: str, req: CaseAdjudication, cp: ControlPlane = Depends(get_cp), _: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    out = _validation_call(_val(cp).adjudicate, case_id, req.adjudicator_id, req.credential, req.verdict, req.note)
+    cp.audit.append("validation_adjudication", {"case_id": case_id, "by": req.adjudicator_id, "verdict": req.verdict})
+    return out
+
+
+@app.post("/v1/validation/signoff")
+def validation_signoff(req: SignOff, cp: ControlPlane = Depends(get_cp), _: str | None = Depends(auth_tenant)) -> dict[str, Any]:
+    out = _validation_call(_val(cp).sign_off, req.signer_id, req.credential, req.statement)
+    cp.audit.append("clinical_validation_signoff", {"signer": req.signer_id, "credential": req.credential, "data_version": out["data_version"], "cases": out["cases"]})
+    return out
+
+
+@app.get("/v1/validation/golden")
+def validation_golden(cp: ControlPlane = Depends(get_cp)) -> list[dict[str, Any]]:
+    return [c.model_dump(mode="json") for c in _val(cp).golden_cases()]
 
 
 @app.get("/", response_class=HTMLResponse)

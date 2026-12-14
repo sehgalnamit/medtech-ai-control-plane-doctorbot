@@ -58,25 +58,11 @@ def load_rows(client: HttpClient | None, local_dir: Path | None, log=print) -> t
 
 def ingest_ddi(graph: GraphStore, rows: list[tuple[str, str, str]], ingredient_names: dict[str, str]) -> dict[str, int]:
     """`ingredient_names` maps normalised drug name/synonym -> ingredient vertex id. Only pairs where BOTH drugs are in the graph are kept."""
-    best: dict[tuple[str, str], str] = {}
-    for a, b, lvl in rows:
-        ia, ib = ingredient_names.get(_norm(a)), ingredient_names.get(_norm(b))
-        if not ia or not ib or ia == ib:
-            continue
-        key = tuple(sorted((ia, ib)))
-        if key not in best or RANK[lvl] > RANK[best[key]]:
-            best[key] = lvl
-    for (ia, ib), lvl in best.items():
-        graph.upsert_edge(Edge(
-            id=edge_id(EdgeLabel.INTERACTS_WITH, ia, ib), label=EdgeLabel.INTERACTS_WITH, source_id=ia, target_id=ib, partition_key=GLOBAL_CLINICAL,
-            confidence=0.8, source_url=SOURCE_URL,
-            properties={"severity": lvl, "mechanism": "Interaction documented in DDInter (open export; no mechanism text available)",
-                        "management": "Review the current product labels and a licensed interaction reference before acting", "level": "ingredient",
-                        "origin": "DDInter", "licence": LICENCE}))
-    counts: dict[str, int] = {"Major": 0, "Moderate": 0, "Mild": 0}
-    for lvl in best.values():
-        counts[lvl] += 1
-    return {"pairs": len(best), **counts}
+    from ingest.interactions import InteractionRecord, ingest_interactions
+
+    recs = (InteractionRecord(drug_a=a, drug_b=b, severity=lvl, confidence=0.8,
+                              mechanism="Interaction documented in DDInter (open export; no mechanism text available)") for a, b, lvl in rows)
+    return ingest_interactions(graph, recs, ingredient_names, origin="DDInter", licence=LICENCE, source_url=SOURCE_URL)
 
 
 def build_name_index(graph: Any, concepts: list[dict[str, Any]]) -> dict[str, str]:

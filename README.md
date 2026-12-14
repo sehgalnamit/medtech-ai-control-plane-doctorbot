@@ -60,7 +60,7 @@ uvicorn api.main:app                       # open http://127.0.0.1:8000/  (works
 |---|---|---|
 | Drug names, brands, ingredients, ATC class | RxNorm / RxClass (NLM) | ~50 common drugs by default (`--drugs a,b,c` to change) |
 | Boxed warning, contraindications, dosage text, effective date | openFDA drug labels (SPL / DailyMed) | current label per drug; text truncated for prompts, full length recorded |
-| Interaction severity (Major / Moderate / Mild) | **DDInter** | **CC BY-NC-SA: non-commercial only.** Replace with a licensed source before commercial use |
+| Interaction severity (Major / Moderate / Mild) | **DDInter** by default, or **your licensed feed** (`--interaction-csv`) | DDInter is **CC BY-NC-SA: non-commercial only**. See [docs/clinical-validation.md](docs/clinical-validation.md) |
 | Renal / weight dosing bands, contraindication-to-diagnosis, lab thresholds | Curated in `connectors/data/curated_clinical_rules.yaml` | hand-curated from labels; clinician must verify |
 | Device class, CFR number, product code, 510(k) history | openFDA device classification + 510(k) | US only; EU/SG classification exists only for a few curated devices, otherwise the request is denied |
 | Supplier certificates | Your upload; FDA 510(k) numbers are **verified live against openFDA** | other certificates start `self_declared`; compliance verifies them (OCC-protected) |
@@ -169,6 +169,7 @@ tests/              unit, scenario, API, ingestion and golden-set tests (+ opt-i
 | Doc | For |
 |---|---|
 | [real-data-and-workflows.md](docs/real-data-and-workflows.md) | Real mode: sources and licences, ingestion, catalogue/RFQ workflow, what is and is not real |
+| [clinical-validation.md](docs/clinical-validation.md) | Licensed interaction feed plug-in and the clinician validation workbench (review, adjudication, sign-off) |
 | [deployment-gcp.md](docs/deployment-gcp.md) | Google Cloud Terraform deployment and Well-Architected mapping |
 | [c-suite-demo-guide.md](docs/c-suite-demo-guide.md) | The 3-minute live script, talking points, Q&A |
 | [architecture-diagrams.md](docs/architecture-diagrams.md) | Colour flowcharts: control plane, graph + semantic layer, memory + OCC + binding, Well-Architected topology |
@@ -182,7 +183,7 @@ tests/              unit, scenario, API, ingestion and golden-set tests (+ opt-i
 
 ## Status and limitations
 
-* **Verified:** the offline test suite (145 tests, including ingestion replayed from captured real API responses and the full RFQ workflow), the
+* **Verified:** the offline test suite (156 tests, including ingestion replayed from captured real API responses, the RFQ workflow and the clinical validation workbench), the
   opt-in live tests against openFDA / RxNorm, and a manual browser run of the live workflows. The live golden set passes 9/9 on the real database.
 * **Not verified:** a real LLM endpoint (no key was available when this was built; `tests/live/test_live_llm.py` is ready to run), the Cosmos DB
   adapter against a live account, and both infrastructure templates against a real Azure subscription / GCP project.
